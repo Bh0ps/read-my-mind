@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="mark-title mark-desc">
+  <title id="mark-title">Read My Mind mark</title>
+  <desc id="mark-desc">Amber and mint rounded forms meet around a warm four-point spark on a dark square.</desc>
+  <defs>
+    <linearGradient id="mark-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFCF78"/>
+      <stop offset="1" stop-color="#E89A2F"/>
+    </linearGradient>
+    <linearGradient id="mark-mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A6E5CB"/>
+      <stop offset="1" stop-color="#369E80"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="126" height="126" rx="25" fill="#14211E" stroke="#34473F" stroke-width="2"/>
+  <g transform="translate(10 10) scale(.84375)">
+    <path d="M10 61C10 35 31 14 57 14H84V16C84 34 72 47 55 47H48C40 47 35 53 35 61V71C35 79 40 84 47 84V96H28C18 96 10 88 10 78Z" fill="url(#mark-amber)"/>
+    <path d="M10 61C10 35 31 14 57 14H84V16C84 34 72 47 55 47H48C40 47 35 53 35 61V71C35 79 40 84 47 84V96H28C18 96 10 88 10 78Z" transform="rotate(180 64 64)" fill="url(#mark-mint)"/>
+    <path d="M64 46C65 56 70 61 82 64C70 67 65 72 64 82C63 72 58 67 46 64C58 61 63 56 64 46Z" fill="#FFF0BD"/>
+  </g>
+</svg>

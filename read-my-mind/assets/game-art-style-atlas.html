@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <title>Game Art Style Atlas | Read My Mind</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #101210;
+      --panel: #181b17;
+      --panel-2: #20231e;
+      --rule: #373c32;
+      --cream: #efece1;
+      --soft: #d3d4c8;
+      --muted: #9da69a;
+      --accent: #e5be7f;
+      --focus: #f7d29a;
+      --gutter: clamp(20px, 4vw, 64px);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 20px; }
+    body { margin: 0; background: var(--paper); color: var(--cream); font: 16px/1.6 var(--sans); }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .shell { max-width: 1540px; margin-inline: auto; padding: 0 var(--gutter); }
+    header { border-bottom: 1px solid var(--rule); }
+    .masthead { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 20px; }
+    .wordmark { display: flex; align-items: center; gap: 12px; color: var(--cream); font-size: .88rem; font-weight: 650; letter-spacing: .03em; }
+    .wordmark::before { content: ""; width: 10px; height: 10px; background: var(--accent); transform: rotate(45deg); }
+    .index-label { font: .78rem/1.4 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+    .intro { padding-block: clamp(30px, 4.5vw, 64px) clamp(24px, 3.5vw, 46px); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(200px, .75fr); align-items: end; gap: 36px; }
+    .eyebrow { color: var(--accent); letter-spacing: .12em; text-transform: uppercase; font-size: .76rem; margin: 0 0 9px; font-weight: 700; }
+    h1 { margin: 0; font: 400 clamp(2.7rem, 6.2vw, 6.3rem)/.99 var(--serif); letter-spacing: -.055em; }
+    .intro-copy { color: var(--soft); margin: 0; max-width: 480px; font-size: clamp(.95rem, 1.15vw, 1.12rem); }
+    .toolbar { padding-block: 18px; border-block: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter { border: 1px solid var(--rule); border-radius: 2px; padding: 9px 13px; font-size: .82rem; font-weight: 650; background: transparent; color: var(--soft); min-height: 42px; }
+    .filter:hover { border-color: var(--muted); color: var(--cream); }
+    .filter[aria-pressed="true"] { background: var(--accent); color: #14150f; border-color: var(--accent); }
+    .search { display: flex; align-items: center; gap: 10px; min-height: 42px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+    .search svg { width: 17px; height: 17px; flex: none; }
+    .search input { width: clamp(130px, 16vw, 225px); padding: 9px 4px; border: 0; background: transparent; color: var(--cream); min-width: 0; }
+    .search input::placeholder { color: var(--muted); }
+    .gallery-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-block: 26px 15px; }
+    .gallery-head h2 { font: 400 clamp(1.3rem, 2vw, 2rem)/1.2 var(--serif); letter-spacing: -.025em; margin: 0; }
+    .count { color: var(--muted); font-size: .84rem; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 26px); }
+    .card { position: relative; display: flex; flex-direction: column; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--rule); padding: 0; transition: background .19s, border-color .19s, transform .19s; }
+    .card:hover { border-color: var(--accent); background: var(--panel-2); transform: translateY(-2px); }
+    .card:active { transform: translateY(0); }
+    .crop { display: block; width: 100%; background-repeat: no-repeat; background-color: #242923; }
+    .card-scene { overflow: hidden; }
+    .card-scene .crop { transition: filter .2s; }
+    .card:hover .card-scene .crop { filter: brightness(1.07); }
+    .thumbnail-strip { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 3px; background: var(--paper); padding: 3px; }
+    .thumbnail-strip .crop { align-self: start; min-height: 0; }
+    .card-copy { padding: clamp(12px, 1.4vw, 20px); min-height: 108px; display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 4px 10px; align-content: start; align-items: start; }
+    .card-category { font-size: .69rem; font-weight: 700; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; grid-column: 1/-1; }
+    .card-title { font: 400 clamp(1.2rem, 1.7vw, 1.6rem)/1.08 var(--serif); letter-spacing: -.03em; margin: 4px 0 0; }
+    .card-arrow { font-size: 1.25rem; line-height: 1; font-weight: 400; color: var(--accent); justify-self: end; align-self: center; }
+    .card-sub { color: var(--soft); font-size: .8rem; line-height: 1.5; grid-column: 1/-1; margin: 0; }
+    .empty { border: 1px solid var(--rule); padding: 40px; text-align: center; color: var(--soft); margin: 20px 0; }
+    .empty button { border: 1px solid var(--accent); background: transparent; padding: 8px 14px; margin-top: 8px; color: var(--accent); }
+    footer { border-top: 1px solid var(--rule); margin-top: 56px; padding-block: 24px 40px; color: var(--muted); font-size: .86rem; }
+    footer p { max-width: 800px; margin: 0; }
+    dialog { padding: 0; margin: auto; border: 1px solid #626855; background: var(--panel); color: var(--cream); width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: auto; box-shadow: 0 24px 100px #000b; scrollbar-color: #4a5441 var(--panel); }
+    dialog::backdrop { background: #070a07de; }
+    .modal-head { position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--panel); padding: 18px clamp(18px, 3vw, 30px); border-bottom: 1px solid var(--rule); }
+    .modal-category { color: var(--accent); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 2px; }
+    .modal-head h2 { margin: 0; font: 400 clamp(1.75rem, 3vw, 2.7rem)/1.03 var(--serif); letter-spacing: -.04em; }
+    .close, .arrow-button { display: grid; place-items: center; height: 44px; width: 44px; flex: none; border: 1px solid var(--rule); background: transparent; color: var(--cream); font-size: 1.44rem; line-height: 1; }
+    .close:hover, .arrow-button:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: clamp(18px, 3vw, 34px); padding: clamp(15px, 3vw, 32px); }
+    .viewer { min-width: 0; align-self: start; }
+    .viewer-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .view-tab { padding: 10px 12px; min-height: 44px; text-align: left; background: var(--panel-2); border: 1px solid var(--rule); color: var(--soft); font-size: .84rem; font-weight: 650; }
+    .view-tab[aria-pressed="true"], .detail-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--cream); box-shadow: inset 0 0 0 1px var(--accent); }
+    .stage { overflow: auto; max-height: min(52vh, 500px); min-height: 170px; background: #090b09; border: 1px solid var(--rule); scrollbar-color: #5b614f #101210; position: relative; overscroll-behavior: contain; }
+    .stage-inner { width: 100%; margin-inline: auto; }
+    .stage-inner .crop { pointer-events: none; }
+    .zoom-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .zoom-bar strong { font-size: .85rem; color: var(--soft); }
+    .zoom-controls { display: flex; align-items: center; gap: 6px; }
+    .zoom-controls button { border: 1px solid var(--rule); color: var(--soft); background: var(--panel-2); min-width: 40px; min-height: 40px; font-size: 1.2rem; }
+    .zoom-controls button:hover { border-color: var(--accent); }
+    .zoom-controls button:disabled { opacity: .43; cursor: default; }
+    .zoom-controls output { min-width: 54px; text-align: center; font-size: .8rem; color: var(--cream); font-variant-numeric: tabular-nums; }
+    .zoom-controls .reset { font-size: .76rem; padding-inline: 8px; }
+    .view-copy { color: var(--muted); font-size: .86rem; line-height: 1.55; margin: 7px 0 14px; min-height: 2.7em; }
+    .details-title, .notes-heading { margin: 0 0 10px; font: 400 1.3rem/1.2 var(--serif); color: var(--cream); }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .detail-btn { display: flex; text-align: left; flex-direction: column; padding: 0; border: 1px solid var(--rule); background: var(--paper); color: var(--soft); min-width: 0; }
+    .detail-btn:hover { border-color: var(--accent); }
+    .detail-caption { display: flex; align-items: start; gap: 6px; padding: 8px; font-size: .76rem; line-height: 1.25; }
+    .detail-icon { color: var(--accent); font-size: .86rem; font-weight: 700; }
+    .notes { min-width: 0; }
+    .notes-intro { color: var(--accent); font: 400 1.17rem/1.45 var(--serif); margin: 0 0 20px; }
+    .note-block { margin: 0 0 17px; padding: 0 0 16px; border-bottom: 1px solid var(--rule); }
+    .note-block:last-child { border-bottom: 0; margin-bottom: 0; }
+    .note-block h3 { margin: 0 0 6px; color: var(--muted); font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .note-block p { margin: 0; font-size: .91rem; line-height: 1.65; color: var(--soft); }
+    .modal-footer { border-top: 1px solid var(--rule); padding: 14px clamp(15px, 3vw, 32px); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .prev-next { display: flex; align-items: center; gap: 8px; }
+    .prev-next span { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+    .modal-footer p { max-width: 450px; font-size: .8rem; color: var(--muted); margin: 0; line-height: 1.4; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 1170px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .intro { grid-template-columns: 1fr; gap: 20px; }
+      .intro-copy { max-width: 650px; }
+      .modal-body { grid-template-columns: 1fr; }
+      .stage { max-height: 55vh; }
+    }
+    @media (max-width: 480px) {
+      .shell { padding-inline: 16px; }
+      .masthead { min-height: 54px; }
+      .index-label { font-size: .65rem; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      h1 { font-size: clamp(2.65rem, 11vw, 3.6rem); }
+      .toolbar { gap: 12px; }
+      .filters { gap: 6px; }
+      .filter { font-size: .78rem; padding-inline: 10px; }
+      .search, .search input { width: 100%; }
+      .card-title { font-size: 1.65rem; }
+      .card-copy { min-height: 0; }
+      dialog { width: calc(100vw - 12px); max-height: calc(100dvh - 12px); }
+      .modal-body, .modal-head { padding: 14px; }
+      .detail-grid { gap: 6px; }
+      .detail-caption { font-size: .7rem; padding: 6px; }
+      .modal-footer { flex-wrap: wrap; }
+      .modal-footer p { max-width: 100%; flex-basis: 100%; }
+      .zoom-bar { gap: 8px; flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell masthead">
+      <div class="wordmark">Read My Mind</div>
+      <div class="index-label">Visual reference</div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A field guide to visual direction</p>
+        <h1 id="page-title">Game art style<br>atlas<span aria-hidden="true">.</span></h1>
+      </div>
+      <p class="intro-copy">Explore 20 visual styles. Open a scene to examine three specific details, learn the artistic and technical choices behind them, and find the language to describe your own game.</p>
+    </section>
+    <div class="toolbar" aria-label="Gallery filters">
+      <nav class="filters" aria-label="Art style categories" id="filters"></nav>
+      <label class="search">
+        <span class="sr-only">Search visual styles</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Find a style or term" autocomplete="off">
+      </label>
+    </div>
+    <div class="gallery-head">
+      <h2 id="gallery-heading">All styles</h2>
+      <span class="count" id="count" role="status" aria-live="polite"></span>
+    </div>
+    <section class="grid" id="grid" aria-labelledby="gallery-heading"></section>
+    <section id="empty" class="empty" hidden><p>No styles match your search.</p><button id="clear" type="button">Show all styles</button></section>
+    <footer><p>These are original art-direction illustrations. Actual engine support, scene assets, art pipeline, player visibility and performance determine how these visual techniques translate into a playable game.</p></footer>
+  </main>
+  <dialog id="inspector" aria-labelledby="style-title">
+    <div class="modal-head">
+      <div><p class="modal-category" id="style-category"></p><h2 id="style-title"></h2></div>
+      <button class="close" id="close" type="button" aria-label="Close style detail">×</button>
+    </div>
+    <div class="modal-body">
+      <section class="viewer" aria-label="Illustration and detail viewer">
+        <div class="viewer-tabs" id="viewer-tabs"></div>
+        <div class="stage" id="stage" tabindex="0" role="region" aria-label="Zoomable art image"><div class="stage-inner" id="stage-inner"></div></div>
+        <div class="zoom-bar">
+          <strong id="view-label"></strong>
+          <div class="zoom-controls" aria-label="Image zoom">
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <output id="zoom-percent" aria-live="polite">100%</output>
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button class="reset" type="button" id="zoom-reset" aria-label="Reset zoom">Fit</button>
+          </div>
+        </div>
+        <p class="view-copy" id="view-copy" aria-live="polite"></p>
+        <h3 class="details-title">Three details to explore</h3>
+        <div class="detail-grid" id="detail-grid"></div>
+      </section>
+      <section class="notes" aria-label="Technical breakdown">
+        <p class="notes-intro" id="style-sub"></p>
+        <section class="note-block"><h3>Visual signature</h3><p id="style-signature"></p></section>
+        <section class="note-block"><h3>Asset &amp; rendering pipeline</h3><p id="style-build"></p></section>
+        <section class="note-block"><h3>Terminology, traps &amp; verification</h3><p id="style-glossary"></p></section>
+      </section>
+    </div>
+    <div class="modal-footer">
+      <p>Use the larger scene and close-ups to identify the visual techniques you want.</p>
+      <div class="prev-next"><button class="arrow-button" id="prev" type="button" aria-label="Previous style">←</button><span id="page-count"></span><button class="arrow-button" id="next" type="button" aria-label="Next style">→</button></div>
+    </div>
+  </dialog>
+  <script>
+    const BOARDS = [
+      { name: 'Worldbuilding', fullName:'Worldbuilding aesthetics', path: 'art-styles/board-01.png', splitY:485, leftX:516, rightX:1302, breaks:[[0,158,308,485],[0,158,309,485],[485,649,813,1024],[485,649,813,1024]] },
+      { name: 'Geometric & retro', fullName:'Geometric and retro media', path: 'art-styles/board-02.png', splitY:512, leftX:539, rightX:1322, breaks:[[0,169,326,512],[0,169,326,512],[512,674,843,1024],[512,674,843,1024]] },
+      { name: '3D rendering', fullName:'3D rendering and texture styles', path: 'art-styles/board-03.png', splitY:512, leftX:530, rightX:1301, breaks:[[0,156,318,512],[0,160,319,512],[512,674,834,1024],[512,674,836,1024]] },
+      { name: 'Illustration & craft', fullName:'Illustration and crafted media', path: 'art-styles/board-04.png', splitY:512, leftX:565, rightX:1331, breaks:[[0,156,315,512],[0,157,315,512],[512,669,835,1024],[512,669,835,1024]] },
+      { name: 'Genre & mood', fullName:'Genre and mood directions', path: 'art-styles/board-05.png', splitY:496, leftX:525, rightX:1295, breaks:[[0,157,308,496],[0,157,308,496],[496,661,830,1024],[496,660,828,1024]] },
+    ];
+    const ENTRIES = [{"title":"Steampunk","subtitle":"steam-powered industrial fantasy","signature":"ornate Victorian-inspired silhouettes, wrought-iron arches, visible mechanisms, copper tubes, brass fittings, boiler rivets, pressure gauges, dials, valve wheels, wood and leather. Use layered circular and arched forms against strong building masses; brown, antique gold, charcoal and muted teal/patina. Warm lamps, furnace glow and cool atmospheric steam establish depth.","build":"modular boilers, pipes, gears, architecture and props; distinguish fine detail in normal/height maps from important silhouette geometry. Use PBR metal/roughness or painted materials, instanced trim, restrained particles. Use perspective close enough to appreciate the craft or orthographic for a readable mechanical diorama.","glossary":"patina is surface oxidation/aging; trim sheet is a shared texture strip for repeating details; emissive is a light-looking material input; silhouette is a recognizable outline. Build believable assemblies; do not attach random gears to everything. Inspect mechanism scale, metal versus wood, steam readability, visible routes, draw calls and translucent-particle overdraw.","details":[["Gauges and brass gearing","Mechanical ornament: dial faces, machined gear teeth, copper pipes and aged brass establish the steam-powered visual language."],["Riveted pipe flange","Roughness variation, oxidation, bolt geometry and copper highlights make this industrial material look handled and weathered."],["Wrought-iron lantern","Curving ornamental metalwork, a warm light source and a dark silhouette give the fixture its Victorian character."]]},{"title":"Dieselpunk / retrofuturism","subtitle":"industrial machine-age futures","signature":"aerodynamic housings, articulated machinery, streamlined vehicles, bold Art Deco geometric ornament, riveted or welded steel, enamel, analog control panels, ribbed cooling grilles and utilitarian signage. Dusty olive, cream, warm gray, rust, black and strategic signal colors. Strong shapes, stepped geometry, angled planes and pronounced directional shadows.","build":"derive shapes from the referenced era, use Blender or native modular building tools, bevel hero edges, paint decals and material wear in a shared atlas/palette. Use a composed perspective street view or orthographic vehicle/space view; choose local light and haze suited to actual gameplay.","glossary":"Streamline Moderne describes machine-age aerodynamic curves; Art Deco describes geometric ornament; decal is an applied surface marking. Retrofuturism is broader than dieselpunk and can embrace other imagined periods. Check readable vehicle scale, surface variation and contrast; excessive grime, repetitive rivets and oversized effects can obscure all detailing.","details":[["Streamlined enamel body","Large polished burgundy and cream surfaces, a sweeping curve and metallic trim evoke machine-age vehicle styling."],["Analog instrument cluster","Recessed gauge faces, physical switches and warm indicator lamps sell the era through functional detail."],["Art Deco stepped facade","Repeated vertical ribs, stepped geometric surfaces and reflective metal create a monumental streamlined architectural motif."]]},{"title":"Solarpunk","subtitle":"hopeful ecological future","signature":"terraces, living walls, curated vegetation, solar roofs, rainwater canals, wind systems, recycled building elements, curved shelters and open communities. Warm daylight, green foliage, pale stone, buff earth, honey wood, terracotta and clear cyan. Organic natural contours balance repeatable architecture; signs of actual energy, water and transport systems make the world credible.","build":"modular planters/panel kits, believable vegetation placement, natural resources as readable environmental storytelling. Use instancing, appropriate vegetation LODs, baked/real-time sunlight and filtered green bounce where the renderer permits. Elevated or street-level camera showcases walkable human-scale spaces.","glossary":"biophilic design integrates nature into spaces; green infrastructure is ecological systems serving a built environment; LOD is level of detail. Avoid a random jungle on top of generic futuristic buildings. Verify vegetation does not block navigation, verify shadows and transparency budget, and test day/night and camera routes.","details":[["Solar panel surface","A repeated cell pattern, glass-like surface highlights and integrated vegetation communicate renewable infrastructure."],["Planted building facade","Vines and broad leaves wrap rounded architecture and glass, integrating greenery with human-scale buildings."],["Raised planting bed","A timber planter, edible plants and layered flowers show productive green infrastructure through environmental detail."]]},{"title":"Cyberpunk","subtitle":"high-tech urban dystopia","signature":"vertical layered cities, narrow streets, cables, dense signage, service robotics, worn metal and concrete, holographic interfaces, optical glass, urban rain and reflections. Near-black ground, saturated cyan, magenta and amber accents, with local color contrast separating routes and focal points. Combine rectilinear megastructures with surgical shapes and luminous surface strips.","build":"reusable facade and street kits, signs with original iconography, emissive masks, selective bloom, wet roughness variation, supported reflections, optional localized fog and particles. Perspective walk-through often conveys vertical scale. Use engine quality tiers and preserve readability on low settings.","glossary":"bloom spreads bright highlights; emissive masks define glowing surface regions; color bleed is indirect reflected coloration; reflected light is distinct from a glowing material. Avoid universal neon, illegible signs, blown-out bloom or relying on expensive real-time reflections throughout. Check UI/text visibility, night navigation, transparency, GPU frame time and exposure transitions.","details":[["Emissive LED portrait","Visible colored light elements and sharply contrasting cyan/magenta patterns make signage an illumination focal point."],["Rain-slick paving","Different reflected colors and wet surface patterns illustrate roughness, directional reflection and local light contrast."],["Cables and luminous interface","Bundled conduits, industrial housings and bright graphics layer dense infrastructure and readable technology."]]},{"title":"Pixel art","subtitle":"deliberately authored pixels","signature":"crisp stepped outlines, intentional pixel clusters, controlled limited palette and one consistent pixel scale. Details such as single-pixel specular highlights, selective outlines, tiled patterns and silhouette-first animation carry the visual information. Dithering and hue shifts can represent gradients without smoothing the image.","build":"use a pixel editor such as Aseprite or Krita, tile maps, sprite sheets, animations and a consistent base viewport/pixels-per-unit. Use nearest-neighbor filtering and integer-scale presentation where the project expects even pixels; Unity URP Pixel Perfect Camera and Godot's relevant viewport/integer stretch settings are examples. Orthographic 2D naturally supports the medium; 3D scenes can incorporate pixel textures if intentionally designed.","glossary":"pixel cluster is a cohesive group of pixels; dithering alternates colors; sprite sheet/atlas packs frames or images; nearest-neighbor samples without blending. Avoid mixed pixel grids, blurry filtering and uncontrolled subpixel shimmer. Verify legibility/animation at native size, scrolling, zoom and varied aspect ratios.","details":[["Pixel wooden crate","Intentional clusters of square texels, step-shaped outlines and strategically bright pixels explain the crate in a small area."],["Pixel tile and flowers","Repeated stone tiles, structured grass clusters and tiny color accents emphasize one consistent pixel scale."],["Character sprite","A compact silhouette, hair and clothing shapes, and controlled highlights show how character identity works at native pixel size."]]},{"title":"Voxel","subtitle":"volumetric block construction","signature":"three-dimensional cells arranged on a spatial grid, stepped rock and foliage silhouettes, square-pattern materials, chunky detailed objects assembled from discrete volumes. Shading and color per face/cell produce readable blocks. Choose coherent voxel size and restrained light direction rather than mixing arbitrary-scale chunky props.","build":"use voxel-authoring tools such as MagicaVoxel or an engine's actual voxel terrain pipeline; export or generate optimized mesh surfaces where appropriate. For dynamic worlds partition geometry into chunks and avoid drawing invisible interior faces. Use ambient occlusion or vertex shading to establish readable cell depth. Orthographic diorama or perspective exploration both work.","glossary":"voxel is a sample/cell in a 3D grid; chunk is a grouped region of cells; greedy meshing merges compatible adjacent faces; palette index references a shared color set. A blocky mesh need not store voxels. Avoid one rendered object per cell at scale. Test chunk seams, collisions, destructible updates if desired, memory, object count and frame time.","details":[["Voxel tree","A 3D grid of rectangular volumes forms the foliage with stepped contours; per-face light defines cubes."],["Block masonry","Modular large stones, stepped edges and sparse moss express the surface using volumetric block construction."],["Voxel hanging lamp","Rectangular wood and lamp components share the chunky construction, with bright colored panes clearly identifying illumination."]]},{"title":"Low-poly","subtitle":"intentional simplified geometry","signature":"strong silhouette, large clean planes, deliberately limited vertices and topology, faceted cliffs or cloth, compact geometric vegetation and props. Palette can be vibrant or muted; broad matte material regions and soft directional light emphasize form. Surface shading may be flat or selectively smooth.","build":"simplify authored meshes deliberately in Blender or the native workflow. Use low-detail modular models, a palette texture or vertex colors, efficient UVs and material reuse. Maintain meaningful collision shapes. Use orthographic to emphasize graphic composition or perspective for depth and scale.","glossary":"polygon/triangle count describes geometry; flat shading gives faces distinct normals; smooth shading blends them; topology describes mesh connectivity. Low-poly is neither voxel nor necessarily retro. Avoid random decimation that damages silhouette, broken normals or too many tiny material variations. Inspect geometry from gameplay distance, UV/material consistency, LODs, draw calls and collisions.","details":[["Faceted rock geometry","Large planar faces and changing surface normals imply geological form without dense small geometry or texture noise."],["Polygonal pine tree","Simplified layered conical forms and a strong silhouette make recognizable foliage from broad geometric shapes."],["Geometric timber house","Simple roof and wall planes with clear material color blocks use low geometric complexity to communicate architecture."]]},{"title":"PS1-era retro 3D","subtitle":"constrained early-console-inspired presentation","signature":"very coarse geometry, limited textures and visible texels, blocky silhouettes, compact texture atlases, distant fog, sparse or stylized lighting and deliberate artifacts such as affine-looking texture warping, vertex jitter, dithering or limited internal resolution. Restricted scene palettes or color depth reinforce a chosen period-inspired look.","build":"create low-resolution textures and mesh kits in Blender; apply nearest sampling and an intentionally low-resolution render output. On engines supporting custom shaders/post-process, emulate selected texture interpolation, vertex snapping or color quantization effects. Use a fixed or perspective camera with readable distance and fog settings; keep text/UI suitably crisp separately if needed.","glossary":"affine mapping is screen-space texture interpolation; perspective-correct interpolation accounts for depth; vertex snapping maps positions to discrete increments; dithering approximates colors through patterns. These are optional visual choices, not a requirement for every early-console aesthetic. Avoid excessive warping, motion discomfort and unnecessary simulation of hardware flaws. Verify movement, text contrast and target frame times.","details":[["Coarse wall texels","Large visibly sampled texture pixels and a limited surface color palette create a constrained retro presentation."],["Simplified rusty drum","Sparse polygon silhouette, coarse material pixels and rather flat lighting preserve the early-console-inspired look."],["Dither-like light falloff","The wall lamp has a bright center and irregular patterned falloff in a low-resolution render treatment."]]},{"title":"Photorealistic PBR","subtitle":"physically plausible surfaces and light","signature":"credible real-world scale, material and edge detail, varying roughness, directional microtexture, natural light and realistic shadows; believable wear follows actual surfaces and contact. Usually restrained scene color and exposure tied to materials and light sources rather than independent saturated tint everywhere.","build":"use reference photos, Blender/Maya or existing authored meshes, UVs and physically based texture maps from compatible tools. Calibrate base color, metallic and roughness values; normal maps add apparent small detail; use appropriate reflection/GI/shadow support, tone mapping and exposure for the actual engine and target. A well-chosen perspective camera conveys scale and natural depth.","glossary":"PBR means physically based rendering; albedo/base color covers surface color; metallic differentiates metallic and dielectric behavior; roughness shapes highlight spread; normal map changes lighting normals; GI is indirect light transport. PBR alone does not ensure photorealism. Compare dry/wet or bright/dark contexts, texture scale, geometry silhouette, lighting stability, GPU frame time and memory.","details":[["Weathered plaster","Edge wear, chipped color, tiny pits and surface variation show realistic scale, apparent normals and roughness contrast."],["Rusted mooring bollard","The oxidized metal and thick rope have clearly differentiated reflectivity and detailed material breakup at contact points."],["Wet stone paving","Water puddles, reflective patches and fine grooves distinguish smooth water from porous stone through roughness and normal detail."]]},{"title":"Stylized 3D","subtitle":"exaggerated, coherent three-dimensional forms","signature":"deliberately designed proportions, memorable shapes, larger curves or simplified angular planes, clean edge highlights, readable silhouette and controlled palettes. Surfaces may look plastic, paint, stone or fabric but use simplified roughness and texture shapes rather than photographic noise. Composed soft lighting often separates forms and creates depth.","build":"establish a shape language (rounded, broad, tapered, angular) and palette before modeling, use reusable meshes and bevels, purposeful smooth normals, minimal gradients or art-directed material variation. Sketch silhouette, shade in Blender and test exact engine lighting. Use perspective or orthographic chosen for gameplay.","glossary":"shape language is the repeated use of forms to signal character and identity; visual hierarchy guides attention; bevel rounds an edge; shading normal controls surface lighting. Stylized 3D can use PBR or non-photorealistic shaders. Avoid inconsistent proportions, generic gloss and assets from competing visual systems. Inspect distant readability, consistency, frame cost and rig/animation behavior.","details":[["Rounded wooden crate","Broad planes, bevels, graphic wood grain and softened edges exaggerate the physical form while preserving readability."],["Simplified foliage surfaces","Large clean curved leaves and controlled color gradients replace unpredictable photographic detail with designed forms."],["Soft stylized rocks","Rounded stone silhouettes, broad shading and selective moss accents achieve material variety with a consistent shape language."]]},{"title":"Hand-painted fantasy","subtitle":"authored illustration on 3D assets","signature":"consciously painted surface gradients, visible brush accents and edge highlights, sweeping carved silhouettes, moss, worn stone, decorative wood and exaggerated metal trim. Use jewel colors, rich natural tones, warm/cool shadow shifts and purposeful accents with larger material regions. Fine painted texture is legible from the camera rather than uniform realistic noise.","build":"sketch and author original meshes and UVs, paint textures in Blender/Krita/Substance or suitable software, set controlled shading and optional baked light/ambient cues. Avoid baking strong directional shadows into base color if expecting dynamic relighting. A perspective or isometric camera permits explicit placement of painted detail and material accents.","glossary":"texture painting applies authored marks to a UV-mapped surface; texel density is texture resolution per unit of scene; baked ambient occlusion stores approximate contact darkening. Verify seam hiding, texel scale, color/lighting consistency, lights and shadows across expected states, texture budget and camera readability. Avoid harsh photo-detail overlays that clash with authored forms.","details":[["Hand-painted timber","Large visible directional brush shapes create grain and edge accents, emphasizing authored surface color."],["Painted stone arch","Warm and cool color patches and carefully placed marks describe form, chipped edges and stone detail with illustrated texture."],["Illustrated flowers and leaves","Simplified painted petal and foliage shapes use deliberate stroke edges and a coordinated palette."]]},{"title":"Cel-shaded / toon","subtitle":"graphic bands and optional outlines","signature":"shadow regions separated by intentional tonal steps, bright highlight shapes, flat color blocks, optional dark contour lines, expressive silhouettes and graphic effects. A warm/cool two- or three-band palette can make form legible with minimal shading detail. Toon rendering can depict many different character and world aesthetics.","build":"configure material/light ramps or native toon diffuse support where available, and optional inverted-hull, screen-space or mesh-based outlines. Godot's StandardMaterial3D offers toon diffuse choices, Blender Freestyle can render lines in authored assets, and shader-capable engines can implement stepped lighting. Roblox may require approximation through supported geometry/materials and lighting rather than arbitrary custom 3D shader implementation. Use gameplay camera tests for consistent line visibility.","glossary":"cel shading quantizes lighting into bands; ramp maps light intensity to designed color; NPR means non-photorealistic rendering; outline methods detect or generate edges. Avoid outlines flooding tiny distant objects or disappearing inconsistently, uncontrolled shadow-band jitter and excessive post effects. Verify banding during animation, anti-aliasing, silhouette and screen-space cost.","details":[["Hard shadow bands","The steps separate lit and shadowed surfaces into obvious tonal areas, a useful clue for stepped cel shading."],["Graphic parapet outlines","Dark contours around broad stone areas and simple color fills emphasize the structural edges."],["Flat banner graphic","Flat saturated cloth color, a clear emblem and simplified fold shadows communicate the shape with minimal tonal layers."]]},{"title":"Painterly 2D","subtitle":"expressive color and brushwork","signature":"visibly authored strokes, textured color masses, soft and hard edges, atmospheric color separation and detailed foreground/focal accents. Forms may be impressionistic or detailed, but coherent values establish clear depth. Painted lighting and layered silhouettes give a crafted illustration effect.","build":"author layered backgrounds, sprites, foreground occluder layers and effects in a painting tool. Use parallax or multi-plane depth, transparent sprites and animation atlases; keep interactable object edges clear. Optional native 2D lighting can modify the look if the assets support it; avoid double lighting baked artwork. Use side-scrolling or other suited framing.","glossary":"value is relative lightness; edge control differentiates focal detail from atmosphere; parallax layers move at different rates; sprite is an image used as a game object. Test clipping, seamless scroll/tile transitions, asset resolution, transparency overdraw, animation and silhouette legibility. Avoid excessive high-frequency texture across interactables.","details":[["Expressive brush marks","Overlapping diagonal pigment-like strokes show how visible brush texture can establish a handcrafted painterly medium."],["Painted maple silhouettes","Graphic leaf edge shapes and selective veins create a recognizable focal detail without photographic noise."],["Atmospheric mountain layers","Overlapping cool value/color regions and increasingly soft distant silhouettes communicate aerial perspective."]]},{"title":"Anime-inspired","subtitle":"graphic illustrative character and world language","signature":"intentional character proportions and expression, graphic facial/hair shapes, clean contour lines, broad color separation and distinct shadow/highlight shapes. Scenes can use richly painted backgrounds, selective speed lines and dynamic effects, but proportions and level of detail stay consistent. A varied palette supports mood and character identity.","build":"create original character turnarounds and expression sheets, line and fill layers, separate sprites or rigged 3D models. Use frame-by-frame animation or rigs, stylized materials or cel lighting when useful, and effects consistent with the world. Match camera and framing to gameplay, e.g. side view for silhouette or third person for action.","glossary":"turnaround shows multiple character angles; key pose defines an important motion stage; inbetween connects stages; cel shading is one compatible rendering method. Avoid treating anime as a single art style or copying recognizable characters, costume designs or frames. Verify face/pose coherence under camera changes, readability, animation timing, outline behavior and sprite/rig budget.","details":[["Graphic roof eaves","Crisp characterful roof contours, controlled shadow regions and saturated wood accents create an anime-inspired architectural detail."],["Illustrated fabric banner","Broad color fields, bright emblem and controlled folding accents keep the graphic motif readable."],["Illustrative claw-machine characters","Rounded original character designs, simplified features, graphic colored display surfaces and playful accents show a cohesive illustration language."]]},{"title":"Vector / flat","subtitle":"graphical shapes and colors","signature":"simple crisp geometric or organic forms, clear vector-like silhouettes, controlled line weights, broad color fills, few intentional gradients and strong negative space. Depth is communicated through layering, overlap, scale and color hierarchy more than detailed physical material simulation. Iconography and type can help orientation.","build":"author original shapes with SVG/vector editing software such as Inkscape. Import as vectors where the engine supports that workflow, rasterize at intended sizes if required, or tessellate to geometry. Use 2D scene layers, sparse shadow accents and consistent animation easing. A flat or orthographic camera makes presentation direct.","glossary":"Bézier curve is a vector path; stroke is a path outline; fill is the enclosed region's color; tessellation converts shapes into polygons. Vector media can be richly detailed; flatness is a design choice. Check icon recognition, scalable curves, text contrast, rasterization at target sizes and fills/seams. Avoid excessive decorative shape noise or invisible interactable states.","details":[["Angular cliff silhouettes","Large graphic shapes, negative space and unoutlined flat fill colors establish geometric form."],["Simplified lantern silhouette","A handful of clean dark strokes and pale light-color fields communicate a recognizable object in flat vector-style artwork."],["Layered color planes","Overlapping colored hills and distant geometric architecture convey depth with few values and simple shapes."]]},{"title":"Clay / handcrafted stop-motion","subtitle":"tactile miniature construction","signature":"hand-shaped volumes with slight asymmetry, matte or waxy clay highlights, visible fingerprints, brush marks or soft seams, fabric/paper/wood textures. Soft studio-like illumination, small set shadows, pastel or earthy coordinated palettes and an implied miniature scale. Deliberately stepped character motion may suggest photographed stop-motion.","build":"sculpt or model original miniatures in Blender, use selective roughness and surface relief, soften edges and include subtle hand-made imperfections. Use pose-to-pose stepped animation or frame-by-frame sprites, with camera motion and UI remaining as responsive as the interaction requires. A close perspective or orthographic diorama makes texture and construction readable.","glossary":"stop-motion animates discrete poses captured at intervals; stepped interpolation holds poses; squash-and-stretch exaggerates motion; subsurface scattering represents light within a material. Avoid uniform fingerprints, plastic shine or reducing input rate to mimic animation cadence. Profile sculpted geometry/texture budget and test gameplay controls independently of animation styling.","details":[["Clay finger imprints","Visible fingerprint-like surface ridges, softly rounded lumps and a matte sculpted material suggest hand-shaped clay."],["Woven cloth bunting","Textile weave, uneven edges and stitching establish the tactile mixed-media quality of miniature set decoration."],["Hand-stamped planter","Soft sculpted edges, slight asymmetry and decorative painted floral shapes suggest a handmade clay pot."]]},{"title":"Gothic dark fantasy","subtitle":"monumental, mysterious, decayed grandeur","signature":"pointed arches, vaulted ceilings, spires, tattered textiles, carved stone, elaborate metalwork, stained glass and candlelit ruins. Tall pointed silhouettes and heavy foreground masses emphasize ominous scale; muted indigo, charcoal, cold stone and sparse warm gold/crimson guide attention. Deep directional shadows and contrasting shafts of light define space.","build":"modular architectural motifs, original ornament and props, selective surface distress, limited translucent mist and shadows in supported render quality. Compose a low perspective to emphasize height or isometric to emphasize traversal readability; use color and value pathways toward interactables.","glossary":"chiaroscuro emphasizes light/dark contrast; silhouette framing shapes the atmosphere; Gothic-inspired tracery is geometric ornamental window/stone structure. Avoid making all areas uniformly dim, obstructive atmospheric effects or indiscriminate decorative repetition. Test enemy/route readability, color-independent cues, camera clearance, shadow/volumetric budgets and display brightness variation.","details":[["Gothic stone tracery","Pointed arches and intricate curved openings create elaborate architectural silhouette and atmosphere."],["Ornamental wrought iron","Repeating pointed finials and curved motifs communicate historic craftsmanship with age and shadow detail."],["Weathered carved capital","Sculpted foliage relief and stone cracks convey weight, historical ornament and selective decay in a close view."]]},{"title":"Post-apocalyptic","subtitle":"damaged environments and adaptation","signature":"broken urban/industrial structures, cracked masonry, damaged signage, faded paint, improvised repairs, scavenged objects and ecological regrowth where appropriate. Use irregular broken silhouettes, rust/earth/green backgrounds with small practical color accents. Dusty directional light and contrasting protected shelters create environmental narratives.","build":"vary modular damage and intact structure; use decal/trim sheets, shared wear textures, debris kits, credible collapse patterns and visible routes. Instance repeated debris/vegetation and choose lower detail away from players. Perspective exploration, panoramic or isometric views suit distinct experiences.","glossary":"weathering represents temporal exposure; material wear mask isolates affected regions; debris kit is a reusable broken asset set; environmental storytelling communicates events through scenery. Avoid uniform dirt, arbitrary damage, dense collision clutter and visual redundancy. Verify traversal and important interactions, collision proxies, landscape consistency, asset density and performance in heavy scenes.","details":[["Rust-eaten transport sign","Patchy rust, fading paint and a worn iconic bus graphic tell the history of the abandoned location."],["Cracked plaster and exposed brick","Missing surface layers, vegetation and material breakup show structural deterioration and time."],["Improvised shelter detail","Rough recycled wood, canvas, metal and a lantern communicate surviving occupants and practical adaptation."]]},{"title":"Noir / monochrome","subtitle":"value-first visual narrative","signature":"desaturated or grayscale palette, deep dark masses, hard-edged or carefully softened spotlight shadows, wet surfaces, interior pools of light, graphic silhouettes and controlled negative space. One isolated accent color can signal a meaningful object. Strong separation between subjects and background creates cinematic drama.","build":"establish a value chart before texturing, selective light and material contrast, local shadow shapes, tone mapping or controlled post grade. Compose dramatic perspective or fixed-camera framing while preserving spatial information; use effects such as directional shadow patterns only when the game engine supports them at acceptable cost.","glossary":"monochrome uses one hue/value range; low-key lighting concentrates light in dark scenes; chiaroscuro contrasts darkness with highlights; color grading changes the image's overall color response. Avoid simply desaturating a busy scene, crushing blacks or losing UI contrast. Check route readability and accessible indicators without hue dependence, screen brightness and shadow cost.","details":[["Silhouette and slatted shadows","High-contrast directional shadows and the character shape guide attention using lightness alone."],["Reflective wet pavement","High white highlights and dark ground separate the puddles, making texture and rain visible in grayscale."],["Streetlamp rain silhouette","A small high-value light source illuminates rain against deep darkness, defining low-key atmosphere."]]},{"title":"Cozy storybook","subtitle":"inviting and readable handcrafted warmth","signature":"rounded forms, gentle asymmetry, charming oversized details, warm wood, soft woven textures, foliage, illustrated signposts and small everyday objects. Use muted pastel or earthy warm palettes with botanical accents, diffuse daylight and soft shadow hierarchy. Clear welcoming landmarks and uncluttered compositions reinforce a pleasant experience.","build":"establish repeatable proportions and shared art motifs, use hand-painted textures/sprites or softly stylized 3D materials, gentle animation and controlled particles. Use orthographic diorama or close third-person perspective to support expressive props and social spaces; communicate interactive affordances with recognizable shapes.","glossary":"storybook illustration uses designed narrative shapes, compositions and color; visual warmth refers to perceived atmosphere rather than one mandatory hue; ambient animation gives subtle noninteractive motion. Avoid infantilizing every feature, oversaturating colors, cluttering with decorative props or excessively slow interaction. Verify expressive detail near and far, serene readability, controls and low-device performance.","details":[["Handcrafted chair and pottery","Rounded wood, a heart-shaped cutout, patterned fabric and a decorated mug provide welcoming everyday motifs."],["Roses and colored shutters","Soft botanical shapes, gentle surface treatment and warm/cool accents make the building inviting."],["Basket, books and ceramic pitcher","Recognizable domestic objects, illustrated grain and woven patterns communicate small-scale daily life and handcrafted detail."]]}];
+    const width = 1536, height = 1024;
+    const $ = id => document.getElementById(id);
+    const dialog = $('inspector');
+    const stage = $('stage');
+    let activeBoard = -1, query = '', activeIndex = 0, selectedView = 0, zoom = 100;
+    let lastFocused;
+    let shown = [];
+
+    function rect(x0, y0, x1, y1, padding=3) { return {x:x0+padding, y:y0+padding, w:x1-x0-padding*2, h:y1-y0-padding*2}; }
+    function describeViews(index) {
+      const board = BOARDS[Math.floor(index / 4)];
+      const q = index % 4, side = q % 2, lower = q > 1;
+      const x0 = side ? 768 : 0, x1 = side ? 1536 : 768;
+      const y0 = lower ? board.splitY : 0, y1 = lower ? 1024 : board.splitY;
+      const splitX = side ? board.rightX : board.leftX;
+      const views = [
+        {label:'Full composition',description:'The whole reference quadrant, showing the scene and all three detail studies.',rect:rect(x0,y0,x1,y1,1)},
+        {label:'Main scene',description:'Study the overall shape language, color, composition and lighting from the scene alone.',rect:rect(x0,y0,splitX,y1)}
+      ];
+      ENTRIES[index].details.forEach((detail,i) => views.push({label:detail[0],description:detail[1],rect:rect(splitX,board.breaks[q][i],x1,board.breaks[q][i+1])}));
+      return views;
+    }
+
+    function crop(boardIndex, bounds, label) {
+      const el = document.createElement('span');
+      el.className = 'crop';
+      el.style.aspectRatio = `${bounds.w} / ${bounds.h}`;
+      el.style.backgroundImage = `url("${BOARDS[boardIndex].path}")`;
+      el.style.backgroundSize = `${width / bounds.w * 100}% ${height / bounds.h * 100}%`;
+      el.style.backgroundPosition = `${bounds.x / (width - bounds.w) * 100}% ${bounds.y / (height - bounds.h) * 100}%`;
+      if (label) { el.setAttribute('role','img'); el.setAttribute('aria-label',label); }
+      else el.setAttribute('aria-hidden','true');
+      return el;
+    }
+    function make(tag, className, value) { const el = document.createElement(tag); if (className) el.className = className; if (value !== undefined) el.textContent = value; return el; }
+    function makeButton(className, text) { const el = make('button',className,text); el.type='button'; return el; }
+    function filterButton(label, index) {
+      const button = makeButton('filter',label);
+      button.dataset.board = index;
+      button.setAttribute('aria-pressed',String(index === activeBoard));
+      button.addEventListener('click',() => { activeBoard = index; render(); });
+      return button;
+    }
+    $('filters').append(filterButton('All 20 styles',-1),...BOARDS.map((board,index)=>filterButton(board.name,index)));
+    $('search').addEventListener('input',event=>{query=event.target.value.trim().toLowerCase();render();});
+    $('clear').addEventListener('click',()=>{activeBoard=-1;query='';$('search').value='';render();$('search').focus();});
+
+    function render() {
+      const filtered = ENTRIES.map((entry,index)=>({entry,index})).filter(({entry,index}) => {
+        const category = BOARDS[Math.floor(index/4)];
+        const searchText = [entry.title, entry.subtitle, entry.signature, entry.build, entry.glossary, category.fullName, ...entry.details.flat()].join(' ').toLowerCase();
+        return (activeBoard === -1 || Math.floor(index/4) === activeBoard) && (!query || query.split(/\s+/).every(word => searchText.includes(word)));
+      });
+      shown = filtered.map(({index})=>index);
+      $('gallery-heading').textContent = activeBoard === -1 ? 'All styles' : BOARDS[activeBoard].fullName;
+      $('count').textContent = `${shown.length} ${shown.length === 1 ? 'style' : 'styles'}`;
+      $('empty').hidden = shown.length !== 0;
+      for (const button of $('filters').children) button.setAttribute('aria-pressed',String(Number(button.dataset.board) === activeBoard));
+      $('grid').replaceChildren();
+      for (const {entry,index} of filtered) {
+        const boardIndex = Math.floor(index/4), views = describeViews(index);
+        const button = makeButton('card','');
+        button.setAttribute('aria-label',`Inspect ${entry.title}: ${entry.subtitle}`);
+        button.dataset.index = index;
+        const scene = make('div','card-scene'); scene.append(crop(boardIndex,views[1].rect));
+        const strip = make('div','thumbnail-strip');
+        for (const view of views.slice(2)) strip.append(crop(boardIndex,view.rect));
+        const copy = make('div','card-copy');
+        const arrow = make('span','card-arrow','↗'); arrow.setAttribute('aria-hidden','true');
+        copy.append(make('span','card-category',BOARDS[boardIndex].name),make('h3','card-title',entry.title),arrow,make('span','card-sub',entry.subtitle));
+        button.append(copy,scene,strip);
+        button.addEventListener('click',()=>openInspector(index,button));
+        $('grid').append(button);
+      }
+    }
+
+    function openInspector(index, opener) {
+      lastFocused = opener;
+      fillInspector(index);
+      dialog.showModal();
+      updateZoom(100);
+      document.body.style.overflow = 'hidden';
+      $('close').focus();
+    }
+    function fillInspector(index) {
+      activeIndex = index;
+      const entry = ENTRIES[index], boardIndex = Math.floor(index/4), views = describeViews(index);
+      $('style-title').textContent = entry.title;
+      $('style-category').textContent = BOARDS[boardIndex].fullName;
+      $('style-sub').textContent = entry.subtitle;
+      $('style-signature').textContent = entry.signature;
+      $('style-build').textContent = entry.build;
+      $('style-glossary').textContent = entry.glossary;
+      $('viewer-tabs').replaceChildren();
+      $('detail-grid').replaceChildren();
+      views.forEach((view,i)=>{
+        const button = makeButton(i<2?'view-tab':'detail-btn','');
+        button.dataset.view = i;
+        button.setAttribute('aria-label',`View ${view.label}`);
+        button.setAttribute('aria-pressed','false');
+        if (i<2) {
+          button.textContent = view.label;
+          $('viewer-tabs').append(button);
+        } else {
+          const caption = make('span','detail-caption');
+          const icon = make('span','detail-icon','+'); icon.setAttribute('aria-hidden','true');
+          caption.append(icon,make('span','',view.label));
+          button.append(crop(boardIndex,view.rect),caption);
+          $('detail-grid').append(button);
+        }
+        button.addEventListener('click',()=>changeView(i));
+      });
+      const position = shown.indexOf(index);
+      $('page-count').textContent=`${position+1} / ${shown.length}`;
+      $('prev').disabled = shown.length < 2;
+      $('next').disabled = shown.length < 2;
+      changeView(0);
+      dialog.scrollTop = 0;
+    }
+    function changeView(index) {
+      selectedView = index;
+      const view = describeViews(activeIndex)[selectedView];
+      $('stage-inner').replaceChildren(crop(Math.floor(activeIndex/4),view.rect,`${ENTRIES[activeIndex].title}: ${view.label}`));
+      $('view-label').textContent = view.label;
+      $('view-copy').textContent = view.description;
+      for (const button of [...$('viewer-tabs').children,...$('detail-grid').children]) button.setAttribute('aria-pressed',String(Number(button.dataset.view)===selectedView));
+      updateZoom(100);
+    }
+    function updateZoom(value) {
+      const before = zoom;
+      const oldX = stage.scrollLeft, oldY = stage.scrollTop;
+      zoom = Math.min(300,Math.max(100,value));
+      if (stage.clientWidth > 0) {
+        const bounds = describeViews(activeIndex)[selectedView].rect;
+        const stageHeight = parseFloat(getComputedStyle(stage).maxHeight) || window.innerHeight*.52;
+        const fitWidth = Math.min(stage.clientWidth, (stageHeight-2)*bounds.w/bounds.h);
+        $('stage-inner').style.width = `${Math.max(1,fitWidth*zoom/100)}px`;
+      }
+      $('zoom-percent').textContent = `${zoom}%`;
+      $('zoom-out').disabled = zoom===100;
+      $('zoom-reset').disabled = zoom===100;
+      $('zoom-in').disabled = zoom===300;
+      if (zoom === 100) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+      else {
+        stage.scrollLeft = (oldX+stage.clientWidth/2)*zoom/before-stage.clientWidth/2;
+        stage.scrollTop = (oldY+stage.clientHeight/2)*zoom/before-stage.clientHeight/2;
+      }
+    }
+    $('zoom-out').addEventListener('click',()=>updateZoom(zoom-50));
+    $('zoom-in').addEventListener('click',()=>updateZoom(zoom+50));
+    $('zoom-reset').addEventListener('click',()=>updateZoom(100));
+    function step(direction) { if(shown.length>1) fillInspector(shown[(shown.indexOf(activeIndex)+direction+shown.length)%shown.length]); }
+    $('prev').addEventListener('click',()=>step(-1));
+    $('next').addEventListener('click',()=>step(1));
+    $('close').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{if(event.target===dialog){const bounds=dialog.getBoundingClientRect();if(event.clientY<bounds.top||event.clientY>bounds.bottom||event.clientX<bounds.left||event.clientX>bounds.right) dialog.close();}});
+    dialog.addEventListener('close',()=>{document.body.style.overflow='';if(lastFocused?.isConnected)lastFocused.focus();});
+    window.addEventListener('resize',()=>{if(dialog.open) updateZoom(zoom);});
+    render();
+  </script>
+</body>
+</html>

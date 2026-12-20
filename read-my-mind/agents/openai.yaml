@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read My Mind"
+  short_description: "Turn plain English and past preferences into action"
+  default_prompt: "Use $read-my-mind to understand what I mean and carry out my project request."
