@@ -28,11 +28,11 @@ The validator checks the skill name and description, expected files, allowed fil
 | Field | Verified value |
 |---|---|
 | Release artifact and version | `read-my-mind.zip`, v2.2.0 |
-| ZIP SHA-256 | `52a8008d428c7ae14ee631d094ef9e69fcaf9223bfad3afe0f394f43d8418cd4` |
+| ZIP SHA-256 | `080e4c818703e17f910e33298717372176db1c10acd70ed8263d306fbd8998a2` |
 | Scan scope | Extracted skill, downloadable ZIP and standalone HTML atlases and checksum file, repository brand/screenshot images |
 | Scanner / engine version | Microsoft Defender Antivirus 4.18.26110.10, engine 1.1.26110.10 |
 | Antivirus signature version | 1.467.100.0 |
-| Scan completion time (UTC) | 2026-12-21 07:55:59 UTC |
+| Scan completion time (UTC) | 2026-12-21 07:57:59 UTC |
 | Result | Three completed custom scans, each exit code 0 and explicit output `found no threats` |
 
 Defender was enabled with real-time protection active at scan time. The scan used the official `MpCmdRun.exe` custom-scan command and `-DisableRemediation` for the targeted verification so it would report detections without altering the release candidate. Microsoft documents that this mode scans archives and reports any detections in command output. [Command-line scan options](https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus)
@@ -40,7 +40,7 @@ Defender was enabled with real-time protection active at scan time. The scan use
 The release [`SHA256SUMS.txt`](https://github.com/Bh0ps/read-my-mind/releases/latest/download/SHA256SUMS.txt) provides exact hashes for these downloadable artifacts:
 
 ```text
-52a8008d428c7ae14ee631d094ef9e69fcaf9223bfad3afe0f394f43d8418cd4  read-my-mind.zip
+080e4c818703e17f910e33298717372176db1c10acd70ed8263d306fbd8998a2  read-my-mind.zip
 63470be80cb19dfad5433031a5349951c67c99dd853c4be99c81b504d1447514  game-art-style-atlas.html
 38283f9e08ea349c9427c3ff9cd141454370c9324573c657b46315d7ea3e0395  ui-style-atlas.html
 ce6b47fef8a5d959ef9b09af2bd0e62c10a5ba0294db3afec6cc961a2172e884  game-hud-atlas.html
