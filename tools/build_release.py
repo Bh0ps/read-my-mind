@@ -18,7 +18,7 @@ def build(skill: Path, destination: Path) -> None:
         for source in sorted(skill.rglob("*")):
             if source.is_file():
                 name = f"read-my-mind/{source.relative_to(skill).as_posix()}"
-                entry = zipfile.ZipInfo(name, date_time=(2026, 12, 20, 0, 0, 0))
+                entry = zipfile.ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
                 entry.compress_type = zipfile.ZIP_DEFLATED
                 entry.external_attr = 0o100644 << 16
                 bundle.writestr(entry, source.read_bytes(), compresslevel=6)
@@ -50,7 +50,20 @@ def build(skill: Path, destination: Path) -> None:
     ui_download = destination / "ui-style-atlas.html"
     ui_download.write_bytes((assets / ui_download.name).read_bytes())
 
-    entries = [archive, art_download, ui_download]
+    hud_download = destination / "game-hud-atlas.html"
+    hud_download.write_bytes((assets / hud_download.name).read_bytes())
+
+    glossary = (assets / "visual-terminology-atlas.html").read_text(encoding="utf-8")
+    for image_path in sorted((assets / "technical-terms").glob("*.png")):
+        relative = f'technical-terms/{image_path.name}'
+        if glossary.count(f'"{relative}"') != 1:
+            raise ValueError(f"Expected a single reference to {relative}")
+        encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
+        glossary = glossary.replace(f'"{relative}"', f'"data:image/png;base64,{encoded}"', 1)
+    glossary_download = destination / "visual-terminology-atlas.html"
+    glossary_download.write_text(glossary, encoding="utf-8", newline="\n")
+
+    entries = [archive, art_download, ui_download, hud_download, glossary_download]
     checksums = [f"{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}" for file in entries]
     (destination / "SHA256SUMS.txt").write_text("\n".join(checksums) + "\n", encoding="ascii")
     for file in entries:

@@ -53,7 +53,7 @@ These are useful search concepts when the user describes a problem in their own 
 - **Business/data:** CRM, lead funnel, conversion, SKU, product variant, order state, fulfillment, attribution, KPI, dataset, schema, transaction, aggregation, pivot, lookup, filter, validation, reconciliation, provenance, API, webhook, retry, idempotency.
 - **Physical/education:** parametric model, constraints, datum, tolerance, clearance, interference, slicer, support, wall thickness, materials, scale, schematic, simulation, learning objective, scaffold, worked example, feedback loop, accessible document.
 
-For detailed definitions and visual examples, use the [plain-language domain map](domain-language.md), relevant [expert guide](expert-routing.md), [game-art atlas](art-styles.md) or [UI style atlas](ui-styles.md).
+For detailed definitions and visual examples, use the [plain-language domain map](domain-language.md), relevant [expert guide](expert-routing.md), [game-art atlas](art-styles.md), [UI style atlas](ui-styles.md), [HUD guide and visual glossary](game-huds.md), [illustrated technical vocabulary](visual-terminology.md), [game design and monetization](game-design-and-monetization.md), or [Unreal Engine](unreal-engine.md). For task plans, progress checklists and native agent modes, see the [agent workflow guide](agent-workflow.md).
 
 ## Native agent and connected tools to look for
 

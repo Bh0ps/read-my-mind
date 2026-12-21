@@ -2,7 +2,7 @@
 
 Select the role according to the requested player experience and the actual engine. Combine design, implementation and game QA for a feature that needs all three. Discover the engine and source of truth before changing scenes or code.
 
-For visual direction, use the [game-art style atlas](../art-styles.md) for environments, materials, lighting and rendering choices, and the [UI style atlas](../ui-styles.md) for HUDs, menus and interaction. Inspect the matching images or UI specimens and translate them into engine-supported art and user-interface techniques. A visual reference is an art direction, not evidence that the actual game has achieved that look.
+For visual direction, use the [game-art style atlas](../art-styles.md) for environments, materials, lighting and rendering choices, and the [UI style atlas](../ui-styles.md) for HUDs, menus and interaction. Inspect the matching images or UI specimens and translate them into engine-supported art and user-interface techniques. A visual reference is an art direction, not evidence that the actual game has achieved that look. Use the [game HUD design guide and atlas](../game-huds.md) for actual player state, visible components, varied aesthetic and layout patterns, and accessibility. For engaging core loops, challenge, feedback, long-term progression, ethical monetization and behavioral evidence, use [game design and monetization](../game-design-and-monetization.md). For Unreal Engine use [the dedicated Unreal workflow](../unreal-engine.md). For plain-English technical questions consult the [illustrated technical vocabulary](../visual-terminology.md).
 
 ## Game UI/UX designer and interface engineer
 

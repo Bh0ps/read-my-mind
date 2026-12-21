@@ -24,9 +24,11 @@ Read My Mind is a free, reusable [Agent Skill](https://agentskills.io/) for Open
 
 Ask for a game that feels alive, a trades website that looks professional, a 3D bubbly interface or a cleaner business tracker. Read My Mind helps your agent identify the intent, choose a professional perspective, consult the right tools and references, and check the actual result.
 
-| 30 expert roles | 40 visual styles | 120 inspectable details | 89 plain-language mappings |
+| 30 expert roles | 55 visual directions and HUD specimens | 233 illustrated technical concepts | 89 plain-language mappings |
 |:---:|:---:|:---:|:---:|
-| Practical responsibilities, methods and checks | Game art, websites and game interfaces | Material close-ups, UI construction and implementation notes | Everyday phrasing mapped to technical concepts |
+| Practical responsibilities, methods and checks | Game art, websites and complete gameplay HUDs | 185 cross-domain diagrams + 48 HUD components | Everyday phrasing mapped to technical concepts |
+
+**New in v2.2:** dedicated guides for Unreal Engine, game fun and player motivation, ethical monetization, 15 complete HUD patterns, an illustrated vocabulary, agent workflow coaching and prompt-to-result preference review.
 
 ## The vibe-coding origin story
 
@@ -103,7 +105,8 @@ flowchart LR
 2. **Personalize with evidence.** Prefer your current directions, relevant corrections and approved previous examples when the host can supply them.
 3. **Choose expertise.** Select the professional responsibilities and techniques needed for the task, such as a gameplay programmer, technical artist or trades website specialist.
 4. **Route to useful tools.** Consult the capability directory and relevant references, choose available skills or tools, and adapt to the existing project.
-5. **Deliver and verify.** Make practical reversible choices, ask only material unresolved questions, produce the requested result and check it through appropriate previews or tests.
+5. **Coach and track.** When a complex project needs direction, suggest the right host planning or goal feature and a GitHub-flavored Markdown checklist with a measurable finish line.
+6. **Deliver and verify.** Make practical reversible choices, ask only material unresolved questions, produce the requested result and check it through appropriate previews or tests.
 
 ### Professional reference library
 
@@ -122,7 +125,7 @@ See the [expert routing guide](read-my-mind/references/expert-routing.md), [plai
 
 ## Visual atlases
 
-Both atlases are included in the download. Open their HTML files in a browser to browse styles, search terminology and inspect the construction of each scene or interface. The associated Markdown references let the agent consult the same visual concepts while working on a project.
+All four atlases are included in the download. Open their HTML files in a browser to browse styles, search terminology and inspect the construction of each scene or interface. The associated Markdown references let the agent consult the same visual concepts while working on a project.
 
 ### Game Art Style Atlas
 
@@ -171,9 +174,40 @@ Explore 11 web and application interfaces plus nine game UI directions. Every sp
 
 **[Download the standalone UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html)** · Open locally: `read-my-mind/assets/ui-style-atlas.html` · [Technical UI style guide](read-my-mind/references/ui-styles.md)
 
+### Game HUD Atlas
+
+<img src="docs/images/hud-styles-desktop.png" alt="Game HUD Atlas with original examples of tactical shooters, fantasy action RPGs, sci-fi and more" width="100%">
+
+<img src="docs/images/hud-glossary-desktop.png" alt="HUD technical vocabulary with individual illustrations and practical design notes" width="100%">
+
+Fifteen complete, original HUD specimens span genre and style patterns including minimalist, diegetic, tactical, colorful, fantasy, racing and accessible mobile controls. Forty-eight dedicated illustrated HUD terms explain components, layout, state feedback, navigation, input and accessibility. Browse by category and inspect each picture at full size.
+
+**[Download the standalone HUD atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html)** · [HUD design guide](read-my-mind/references/game-huds.md)
+
+### Illustrated Technical Vocabulary
+
+<img src="docs/images/visual-terms-gallery-desktop.png" alt="Illustrated vocabulary atlas with original technical diagrams for game design, engine features and agent workflows" width="100%">
+
+<img src="docs/images/visual-terms-inspector-desktop.png" alt="Expanded visual terminology diagram inspector with definition and use guidance" width="100%">
+
+Explore 185 original concept pictures across nine disciplines, including game design, monetization, gameplay systems, Unreal Engine, rendering, UI, software, data and workflow. Every indexed term has a diagram, a plain-English definition and practical advice. For example, [global illumination](read-my-mind/assets/technical-terms/global-illumination.png) illustrates bounced light and [core game loop](read-my-mind/assets/technical-terms/core-loop.png) shows how player actions and outcomes connect.
+
+**[Download the standalone terminology atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/visual-terminology-atlas.html)** · [Illustrated terminology index](read-my-mind/references/visual-terminology.md)
+
+## Game development and the agent workflow
+
+The game-focused guides help your agent translate “make it fun” into a playable core loop, clear feedback, motivating progression, meaningful choices, onboarding, accessible controls and actual playtests. They explain game economy balance and optional, transparent monetization appropriate to the audience and platform. The Unreal Engine reference covers Blueprint, C++, enhanced input, UMG and CommonUI, GAS, multiplayer, Lumen, Nanite, Niagara, native profiling and packaging, with official documentation links and observable finish checks.
+
+- [Game design, fun, progression and monetization](read-my-mind/references/game-design-and-monetization.md)
+- [Unreal Engine specialist guide](read-my-mind/references/unreal-engine.md)
+- [Agent workflow and GitHub Markdown checklist guide](read-my-mind/references/agent-workflow.md)
+- [Prompt-to-result review and preference learning](read-my-mind/references/prompt-review.md)
+
+On supported Codex surfaces, the skill can suggest `/plan` for uncertain projects or `/goal` for sustained work with a verifiable stopping condition. It guides users toward better prompts and tracks substantial tasks with concrete checkboxes. Claude Code uses its own supported planning and task mechanisms. It can help you choose a mode without requiring you to learn the technical command first.
+
 ## Personalization and compatibility
 
-Read My Mind uses the host's available conversation context, approved project evidence and relevant memory, subject to the host's controls and your permissions. It weighs explicit corrections and approved results according to their relevance, recency and scope. Old decisions don't grant new permissions to publish, spend, delete or share.
+Read My Mind uses the host's available conversation context, approved project evidence and relevant memory, subject to the host's controls and your permissions. It weighs explicit corrections and approved results according to their relevance, recency and scope. Old decisions don't grant new permissions to publish, spend, delete or share. When you request a history review, it compares original prompts, actual outputs, corrections and direct approval, recognizes scope-specific acceptance and translates supported patterns into better decisions.
 
 The skill can still work from your current brief and project when saved history is unavailable. It doesn't contain a personal profile or an independent service that collects your chats. Preferences can be saved through supported host memory facilities when you explicitly ask. Cross-project recall depends on the platform and account settings.
 
@@ -189,15 +223,17 @@ The downloadable skill consists of readable instructions, references, local HTML
 | Art atlas browser checks | All 20 styles and 60 details passed |
 | UI atlas browser checks | All 20 styles and 60 details passed |
 | Gallery usability | Desktop/mobile layouts, search, filters, keyboard/dialog behavior and focus checks passed |
-| Task forward-tests | Fictional website, game art direction, gameplay and spreadsheet cases exercised with synthetic project preferences |
-| Released archive inspection | Passed: 22 files matched the extracted skill exactly; 57 local references, five PNG boards and both HTML atlases validated. |
-| Antivirus scan | Microsoft Defender custom scans found no threats in the skill, release assets and brand images on 20 December 2026 UTC. See the exact signature and checksums. |
+| Task forward-tests | [12 synthetic v2.2 cases](docs/V2.2-EVALUATION.md) evaluated through Codex CLI with the staged instructions supplied as context. |
+| HUD atlas browser checks | All 15 specimens and 48 illustrated terms loaded; search, filters, details and responsive layouts passed. |
+| Technical vocabulary browser checks | 185 individual images, searchable categories, modal inspection and responsive layout validated. |
+| Released archive inspection | Passed: 278 files exactly match the ZIP, 417 resolved Markdown links, 253 PNGs and four HTML atlases. |
+| Antivirus scan | Three Microsoft Defender custom scans found no threats on 21 December 2026 UTC. See the exact signature and artifact checksums. |
 
 See [Security and verification](docs/SECURITY-VERIFICATION.md) for scope, reproducibility steps, the scan evidence and release checksums. Antivirus findings are point-in-time results. Review the skill instructions and only allow access appropriate to your task.
 
-For the research rationale and evaluation examples, see [Design and evaluation notes](docs/RESEARCH.md). Reusable source files and [brand assets](docs/BRAND.md) are included for inspection.
+For the research rationale and evaluation examples, see [Design and evaluation notes](docs/RESEARCH.md) and [v2.2 behavioral evaluation](docs/V2.2-EVALUATION.md). Reusable source files and [brand assets](docs/BRAND.md) are included for inspection.
 
-The tests demonstrate implementation and interaction checks on isolated examples. Results on your real projects depend on available evidence, project tools and the model. The illustrated interfaces and game scenes are reference material.
+The browser tests demonstrate atlas interactions; the synthetic behavioral evaluations assess agent responses with staged skill instructions, and do not establish live project implementation outcomes. Results on your real projects depend on available evidence, project tools and the model. The illustrated interfaces and game scenes are reference material.
 
 ## Give it a try
 

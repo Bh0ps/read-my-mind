@@ -18,7 +18,10 @@ ALLOWED_SUFFIXES = {".md", ".yaml", ".html", ".png"}
 EXPECTED_BOARDS = {
     f"assets/art-styles/board-{i:02}.png" for i in range(1, 6)
 }
-EXPECTED_ATLASES = {"assets/game-art-style-atlas.html", "assets/ui-style-atlas.html"}
+EXPECTED_ATLASES = {
+    "assets/game-art-style-atlas.html", "assets/ui-style-atlas.html",
+    "assets/game-hud-atlas.html", "assets/visual-terminology-atlas.html",
+}
 SUSPICIOUS_SCRIPT = {
     "network API": r"\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts|Worker|SharedWorker)\s*\(",
     "browser storage": r"\b(?:localStorage|sessionStorage|indexedDB|document\s*\.\s*cookie|navigator\s*\.\s*serviceWorker)\b",
@@ -227,6 +230,11 @@ def check_atlas(path):
             parser.issues.append("external CSS resource")
     require(len(parser.scripts) == 1, f"Unexpected script count: {path.name}")
     require(not parser.issues, f"Atlas source check failed in {path.name}: {', '.join(parser.issues)}")
+    if path.name == "visual-terminology-atlas.html":
+        image_paths = re.findall(r'"picture":"(technical-terms/[^"/]+\.png)"', path.read_text(encoding="utf-8"))
+        require(bool(image_paths) and len(image_paths) == len(set(image_paths)), "Visual terminology entries must have unique pictures")
+        pictured = {p.relative_to(path.parent).as_posix() for p in (path.parent / "technical-terms").glob("*.png")}
+        require(set(image_paths) == pictured, "Visual terminology atlas does not match packaged pictures")
     # The UI atlas includes an optional user-triggered clipboard write of a
     # visible style phrase. Network and storage checks do not block that action.
 

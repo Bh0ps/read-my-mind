@@ -2,6 +2,8 @@
 
 This is a contextual vocabulary aid, not a feature checklist or a fixed dictionary. Locate the relevant section by domain or search for the user's phrase and its synonyms. Consider the current platform, files, audience, intended sensation or behavior, and feasible alternatives. Select the concept that explains the desired result. If the wording is new, use the same mapping from desired experience to candidate concept to observable outcome, with official domain documentation when technical meaning is uncertain.
 
+For an unfamiliar technical term or visual brief, browse the [illustrated technical vocabulary](visual-terminology.md), [HUD atlas](game-huds.md), [game art](art-styles.md) and [UI style atlas](ui-styles.md). For a game concept or economic model, consult [game design and monetization](game-design-and-monetization.md). For an Unreal-specific term consult [Unreal Engine](unreal-engine.md).
+
 Sections: [web/UI](#websites-and-application-interfaces) · [software](#software-and-backend-systems) · [games](#games-worlds-and-simulation) · [3D](#3d-art-cad-and-physical-builds) · [media](#video-audio-and-content) · [commerce](#stores-marketing-and-discovery) · [data](#data-spreadsheets-and-research) · [writing](#writing-documents-and-education) · [automation](#automation-release-and-operations) · [security](#security-privacy-and-reliability).
 
 ## Websites and application interfaces
