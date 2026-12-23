@@ -147,7 +147,9 @@ The lab is a separate download. The skill includes the production guides and a [
 
 [![Website examples covering a builder’s project index, coffee configurator and booking calendar](docs/images/website-examples.jpg)](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html)
 
-Open **Web & apps → Inspect** in the [UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html). In the first eight examples, use the button below the preview to change the project, pack size, appointment, map selection, code language, festival day, billing period or restaurant service. Zoom in on any of three details before and after the change. These are simulated states using fictional information.
+Choose **Web & apps → Open website** to explore eight responsive pages offline. Compare workspace photos, build a coffee order, save a two-night lineup or calculate a team bill. No orders, bookings or payments leave the browser.
+
+For the simplified breakdown, open **Web & apps → Inspect** in the [UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html). In the first eight examples, use the button below the preview to change the project, pack size, appointment, map selection, code language, festival day, billing period or restaurant service. Zoom in on any of three details before and after the change. These are simulated states using fictional information.
 
 [See all eight briefs and implementation checks](read-my-mind/references/ui-styles.md#worked-website-examples) · [Preview the inspector](docs/images/website-inspector.jpg)
 

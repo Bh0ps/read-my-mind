@@ -3,7 +3,7 @@ name: read-my-mind
 description: Translate rough ideas, spoken corrections, examples and feedback into finished work. Use for read my mind, you know what I mean, make it feel right, vibe coding, requests for a swarm, choosing tools, or work that feels generic, robotic, off-brand or too AI-generated. Covers games, HUDs, performance, websites, software, writing, analysis, AI video and voice, learning and practical projects in the user’s language. Apply relevant preferences, select skills and verify the experience. Skip routine well-specified tasks unless invoked.
 license: MIT
 metadata:
-  version: "2.3.1"
+  version: "2.3.2"
 ---
 
 # Read My Mind

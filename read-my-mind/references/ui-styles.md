@@ -22,6 +22,14 @@ The website/game headings identify where the samples are demonstrated. Visual st
 <a id="flat-minimal"></a>
 ### Worked website examples
 
+Choose **Open website** on the first eight cards in the [offline atlas](../assets/ui-style-atlas.html). Start with a visitor's task. Follow it through the page, then use Inspect for a simplified diagram. For a finished site, use relevant imagery with a deliberate focal point, real constraints beside the action, supporting details below the fold and a clear outcome. Preserve the selection when switching views. Test long labels, empty and unavailable options, keyboard focus, narrow screens and the path back. Replace fictional content with verified client material.
+
+Try switching to the studio before drafting an enquiry, adding two different grinds, reviewing an available slot, selecting a map pin, changing a coordinate, saving sets on both nights, pricing five annual seats or checking last dinner seating. These are local demonstrations. Connect and test live services separately when authorized.
+
+The following embedded illustrative photos use the [Unsplash License](https://unsplash.com/license), separate from the code license. They do not depict the fictional businesses.
+
+[Living room](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0) · [Interior](https://images.unsplash.com/photo-1600607687920-4e2a09cf159d) · [House](https://images.unsplash.com/photo-1600585154340-be6161a56a0c) · [Beans](https://images.unsplash.com/photo-1447933601403-0c6688de566e) · [Coffee](https://images.unsplash.com/photo-1495474472287-4d71bcdd2085) · [Studio](https://images.unsplash.com/photo-1585747860715-2ba37e788b70) · [Mill Lane](https://images.unsplash.com/photo-1497366754035-f200968a6e72) · [Canal Yard](https://images.unsplash.com/photo-1497366811353-6870744d04b2) · [Concert](https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3) · [Dining room](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4) · [Plate](https://images.unsplash.com/photo-1414235077428-338989a2e8c0)
+
 Use the following eight fictional examples to match a visitor’s task. Open Inspect and use the button below the preview to compare the two states. Check what must change together and what stays stable. The previews simulate a state change without a backend. Keep the actual business data, brand and access needs of the current project.
 
 ### Architectural project index

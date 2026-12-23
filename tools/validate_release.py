@@ -387,7 +387,7 @@ def check_downloads(destination, files, slug):
     require(sorted(ledger) == sorted(expected), "Download checksums or names differ")
     check_zip(destination / entries[0], files, slug)
     total = sum(p.stat().st_size for p in files.values())
-    require(total < 30_000_000, "Skill exceeds the uncompressed size budget")
+    require(total < 34_000_000, "Skill exceeds the uncompressed size budget")
     print(f"Uncompressed size: {total:,} bytes")
     for item in sorted(EXPECTED_ATLASES):
         source = read_atlas(files[item])
