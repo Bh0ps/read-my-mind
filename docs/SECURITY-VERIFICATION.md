@@ -1,6 +1,6 @@
 # Security and release verification
 
-**Read My Mind v2.3.2** · [Download the skill ZIP](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.2/read-my-mind.zip) · [Release checksums](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.2/SHA256SUMS.txt)
+**Read My Mind v2.3.3** · [Download the skill ZIP](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.3/read-my-mind.zip) · [Release checksums](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.3/SHA256SUMS.txt)
 
 Microsoft Defender reported **no threats** in four completed custom scans. This is a point-in-time result for specific files and definitions. Neither a scan nor a checksum guarantees safety. Review [the instructions](../read-my-mind/SKILL.md), relevant references, your agent’s permissions and any tools you enable.
 
@@ -8,13 +8,13 @@ Microsoft Defender reported **no threats** in four completed custom scans. This 
 
 | Evidence | Value |
 |---|---|
-| Release ZIP | `read-my-mind.zip` · 31,365,663 bytes |
-| SHA-256 | `180cc4d35109bc6791b75cebf60fc919145df132b34e93dc162a02d5cc12ef36` |
+| Release ZIP | `read-my-mind.zip` · 31,380,945 bytes |
+| SHA-256 | `3e3c31578e7bfd5a194c9c6cfa9155f923f58cf426d4c7bfda0f4847f679d8af` |
 | Custom scan 1 | Source skill folder · 312 files |
 | Custom scan 2 | Release folder · ZIP, six standalone HTML downloads and SHA256SUMS.txt |
 | Custom scan 3 | Repository artwork and screenshot folder · `docs/images` |
 | Custom scan 4 | Production lab source and media folder · `docs/studio` |
-| Completion | 23 December 2026, 11:37:54 UTC |
+| Completion | 23 December 2026, 11:46:11 UTC |
 | Microsoft Defender Antivirus | Product 4.18.26110.10 · engine 1.1.26110.10 |
 | Signature | 1.467.133.0 |
 | Protection state | Antivirus and real-time protection enabled |
@@ -31,7 +31,7 @@ These checks used the [Microsoft Defender command-line scanner](https://learn.mi
 
 ## Check the downloaded file
 
-Compare with the digest above or [the release manifest](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.2/SHA256SUMS.txt). Use a trusted copy of the expected hash. A match establishes byte equality with that copy. It does not authenticate the publisher.
+Compare with the digest above or [the release manifest](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.3/SHA256SUMS.txt). Use a trusted copy of the expected hash. A match establishes byte equality with that copy. It does not authenticate the publisher.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\read-my-mind.zip
@@ -48,7 +48,7 @@ You can scan the ZIP and extracted folder with your own updated antivirus before
 
 ## Reproduce the checks
 
-Use a checkout at tag `v2.3.2`. From the repository root, run these optional maintainer tools with Python 3.11 or later. They use the standard library. Point the last command at a folder containing all eight release assets with their original file names.
+Use a checkout at tag `v2.3.3`. From the repository root, run these optional maintainer tools with Python 3.11 or later. They use the standard library. Point the last command at a folder containing all eight release assets with their original file names.
 
 ```sh
 python tools/validate_release.py
@@ -65,15 +65,15 @@ python tools/validate_release.py --downloads dist
 
 The validator checks package structure, local Markdown targets and containment, PNG checksums, JPEG dimensions, the expected comparison sets, common external or dynamic browser behavior, ZIP paths and every file against source. For the standalone tools it compares the embedded gallery assets, every lab media file, expected voice metadata and the manifest. Pattern matching and automated interaction tests have limited coverage. The validator does not run an antivirus or open third-party links.
 
-The 33,481,918-byte extracted skill matched the ZIP and the installed copy. Compression can vary between Python or zlib versions. See the [evaluation record](V2.3-EVALUATION.md) for behavioral and browser checks, including known limitations.
+The 33,521,260-byte extracted skill matched the ZIP and the installed copy. Compression can vary between Python or zlib versions. See the [evaluation record](V2.3-EVALUATION.md) for behavioral and browser checks, including known limitations.
 
 ## Release digests
 
 ```text
-180cc4d35109bc6791b75cebf60fc919145df132b34e93dc162a02d5cc12ef36  read-my-mind.zip
+3e3c31578e7bfd5a194c9c6cfa9155f923f58cf426d4c7bfda0f4847f679d8af  read-my-mind.zip
 b64eef39e3825c59d4ccc27b8fedbba33c7001d75a892cb205cbd36fcf5f5f32  game-art-style-atlas.html
-78d5931f1377cf0e34ea322c6e20943ac11af9a5ffce6296053fa3fe639d621a  ui-style-atlas.html
-b46148e04bde4663b871a8b9dd570d57b7475107130e517312f8808c11a380be  game-hud-atlas.html
+c5a04ae0f033465f62758e4ce63b9bcedbedfe10a8f44a6ed947f4927c9b8ac7  ui-style-atlas.html
+7d53c9762286d0db835f6182b92f579614907a97238b49ac0aea95172bf9c16c  game-hud-atlas.html
 e32f7ba36a107a4a7abd24185a6e9eeb829b1ebfa9b578b7176498659f41cf8c  visual-terminology-atlas.html
 bb89c8847e251f82a0763b8f1d8b92834f57250d80a2006e3c4e1323ff66c4fa  design-clinic.html
 6d0acb27006e0b948e38f3e5d35b69b42ce925910ec8c976199f90b6791baead  production-lab.html

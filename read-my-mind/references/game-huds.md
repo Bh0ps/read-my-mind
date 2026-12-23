@@ -4,6 +4,12 @@ For expensive nameplates, menus or delayed feedback see [game performance](game-
 
 Open the [Game HUD Atlas](../assets/game-hud-atlas.html) for 16 full scenes and 48 illustrated terms. For a direct comparison, use [the design clinic](design-clinic.md) and its interactive watering example. Each picture is a fictional design study with example state. Use project data for implementation.
 
+## Try the interface in context
+
+Open a scene and choose **Open in-game UI**. Switch between Gameplay and the menu, select an option, confirm it and clear the feedback. Use the arrows to compare all 16. The illustrated frames stay still. The interactive layer simulates a choice and its acknowledgement. On small screens the menu moves below the image for study.
+
+For a finished game, capture the same camera in live play, with a menu open, after confirmation and after dismissal. Give the player a clear way back. Bind quantity, cost, cooldown and eligibility to authoritative state. Reject stale actions, restore focus and verify the outcome before showing success. Pause only when the game allows it. In multiplayer, keep urgent cues visible and offer quick bindings. Test with actual input devices and real gameplay pressure.
+
 ## Decide what belongs on screen before styling it
 
 Start with the exact moment the player is struggling with. Observe the actual camera, surroundings, objective, input method, abilities and pressure. Protect the aiming line, the ball, the landing area or the subject of observation. The right answer may be a permanent instrument, a brief cue, an accessible alternative or a clear view.

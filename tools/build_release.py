@@ -91,7 +91,7 @@ def build(skill: Path, destination: Path) -> None:
     art_download.write_text(art, encoding="utf-8", newline="\n")
 
     ui_download = destination / "ui-style-atlas.html"
-    ui_download.write_bytes((assets / ui_download.name).read_bytes())
+    standalone_gallery(assets, destination, ui_download.name)
 
     hud_download = standalone_gallery(assets, destination, "game-hud-atlas.html")
     clinic_download = standalone_gallery(assets, destination, "design-clinic.html")

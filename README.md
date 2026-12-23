@@ -143,6 +143,12 @@ The lab is a separate download. The skill includes the production guides and a [
 
 </details>
 
+## In-game interfaces
+
+[![In-game menu examples](docs/images/game-menus.jpg)](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html)
+
+[Download the HUD atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html). Open any of 16 scenes and select **Open in-game UI**. Compare the play view with a rally service menu, a quest journal, a protective ward or a suit readout. Try a choice, confirm it and choose **Gameplay** to clear the cue. The illustrations are fictional stills with interactive overlays. Use the arrows to cycle through every game.
+
 ## Website examples
 
 [![Website examples covering a builder’s project index, coffee configurator and booking calendar](docs/images/website-examples.jpg)](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html)
