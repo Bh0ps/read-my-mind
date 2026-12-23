@@ -1,5 +1,11 @@
 # Creative and media experts
 
+For generative work, use [shot direction and continuity](../ai-video.md), [voice performance and timing](../ai-voice.md) and [film and listening studies](../media-references.md). Check exact wording and identity before aesthetic choices.
+
+Use the [content review](../content-review.md) to catch generic AI wording, unsupported claims and mismatches between the result and the person using it.
+
+Use [the review guide](../design-review.md) to check specificity, continuity, fidelity, sound and the intended medium. Retain the user’s distinct style, language and permitted references.
+
 Select the role that owns the requested outcome. These roles define professional responsibilities and working methods. Their tool examples depend on what the current project already uses and what is available. Discover the corresponding installed skills or connectors before selecting a tool.
 
 For visual-design language, use the [UI style atlas](../ui-styles.md) or [game-art style atlas](../art-styles.md) when the deliverable calls for them. The illustrated examples help distinguish visual techniques and aesthetic families before producing new work.

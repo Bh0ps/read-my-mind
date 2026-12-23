@@ -1,0 +1,78 @@
+{
+  "provider": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "hardware": "CPU",
+  "language": "en (explicit)",
+  "segments_per_take": 1,
+  "recognizer": "openai/whisper-tiny",
+  "verification_revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+  "verification": "The engine used the explicit Whisper Tiny path. The local wrapper labels all Whisper runs turbo. The actual model used here was Tiny. Normalized word matches do not measure timing, style or pronunciation.",
+  "takes": [
+    {
+      "file": "train-a.wav",
+      "preset": "af_heart",
+      "text": "The last train leaves in five minutes. We can still make it if we run.",
+      "seconds": 4.425,
+      "rate": 24000,
+      "peak_dBFS": -9.39,
+      "sha256": "cba95ac70254a91756a6bc4cb50e4634b415104ceb87f66ae52009b2aac0d347",
+      "transcript": "The last train leaves in five minutes. We can still make it if we run.",
+      "normalized_word_accuracy": 1.0
+    },
+    {
+      "file": "train-b.wav",
+      "preset": "am_michael",
+      "text": "The last train leaves in five minutes. We can still make it if we run.",
+      "seconds": 5.125,
+      "rate": 24000,
+      "peak_dBFS": -8.09,
+      "sha256": "028e22b88502318b0b0a91389299026f8a631917906ff8ef010bc45757198e66",
+      "transcript": "The last train leaves in five minutes. We can still make it if we run.",
+      "normalized_word_accuracy": 1.0
+    },
+    {
+      "file": "oven-a.wav",
+      "preset": "af_heart",
+      "text": "The bread is fresh from the oven, so please be careful, the tray is still hot.",
+      "seconds": 4.825,
+      "rate": 24000,
+      "peak_dBFS": -7.78,
+      "sha256": "fcfd8bd838a58139682f468bc2d56a47d75e24412eeefdc402865b3e5890dc49",
+      "transcript": "The bread is fresh from the oven, so please be careful. The tray is still hot.",
+      "normalized_word_accuracy": 1.0
+    },
+    {
+      "file": "oven-b.wav",
+      "preset": "af_heart",
+      "text": "The bread is fresh from the oven. Careful! The tray is still hot.",
+      "seconds": 4.15,
+      "rate": 24000,
+      "peak_dBFS": -9.18,
+      "sha256": "273e76c0badf22088832401d9d22c0da3080c9881927570963a368d710d3b906",
+      "transcript": "The bread is fresh from the oven. Careful, the tray is still hot.",
+      "normalized_word_accuracy": 1.0
+    },
+    {
+      "file": "turn-a.wav",
+      "preset": "af_bella",
+      "text": "The key was under the clock. I knew it.",
+      "seconds": 2.725,
+      "rate": 24000,
+      "peak_dBFS": -6.13,
+      "sha256": "85c57a8a7516f2d41a84f42ada43a3dd8a1eac4976201e33ca44c09f6b62c954",
+      "transcript": "The key was under the clock. I knew it.",
+      "normalized_word_accuracy": 1.0
+    },
+    {
+      "file": "turn-b.wav",
+      "preset": "af_bella",
+      "text": "The key was under the clock? I knew it!",
+      "seconds": 2.825,
+      "rate": 24000,
+      "peak_dBFS": -4.37,
+      "sha256": "b9dae0e7316349518754c65ebe47396d79688cd18172090010e3fd75967f1232",
+      "transcript": "The key was under the clock. I knew it.",
+      "normalized_word_accuracy": 1.0
+    }
+  ]
+}

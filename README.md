@@ -1,85 +1,88 @@
 <p align="center">
-  <img src="docs/images/hero-banner.png" alt="Read My Mind — turn everyday ideas into expert action" width="100%">
+  <img src="docs/images/hero-banner.png" alt="Read My Mind" width="100%">
 </p>
 
 <h1 align="center">Read My Mind</h1>
-
-<p align="center"><strong>Describe the result you want. Let your AI agent work out how to achieve it.</strong></p>
-
+<p align="center"><strong>Tell Codex or Claude what feels wrong, even if you don't know what it's called.</strong></p>
 <p align="center">
-  <a href="https://github.com/Bh0ps/read-my-mind/releases/latest/download/read-my-mind.zip"><strong>Download the skill</strong></a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#visual-atlases">Visual atlases</a> ·
-  <a href="docs/SECURITY-VERIFICATION.md">Verification</a>
+  <a href="https://github.com/Bh0ps/read-my-mind/releases/latest/download/read-my-mind.zip"><strong>Download the free skill</strong></a> ·
+  <a href="#installation">Install</a> ·
+  <a href="https://github.com/Bh0ps/read-my-mind/releases/latest/download/design-clinic.html">Try the design clinic</a> ·
+  <a href="https://github.com/Bh0ps/read-my-mind/releases/latest/download/production-lab.html">Watch and listen</a> ·
+  <a href="docs/SECURITY-VERIFICATION.md">Scan and checksums</a>
 </p>
 
-<p align="center">
-  <img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-Compatible-2F9D7E?style=flat-square">
-  <img alt="Codex and Claude" src="https://img.shields.io/badge/Hosts-Codex%20%26%20Claude-253B35?style=flat-square">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-E89A2F?style=flat-square"></a>
-  <a href="docs/SECURITY-VERIFICATION.md"><img alt="Release scan: no threats detected" src="https://img.shields.io/badge/Release%20scan-No%20threats%20detected-2F9D7E?style=flat-square"></a>
-</p>
+> “Read my mind. I asked for a cozy garden game. Why does my watering can have a speedometer?”
 
-Read My Mind is a free, reusable [Agent Skill](https://agentskills.io/) for OpenAI Codex and Claude. It's designed for people who have a clear idea of what they want to make and may be unfamiliar with the technical vocabulary, tools or specialist workflows needed to create it.
+Read My Mind is a free [Agent Skill](https://agentskills.io/) inspired by [xQc's vibe-coding streams](https://www.youtube.com/watch?v=xn62VNS-IsM). It helps your agent work out what you mean, use relevant preferences, choose the right tools and check the result. You can describe a feeling, point at an example or correct yourself halfway through a sentence.
 
-Ask for a game that feels alive, a trades website that looks professional, a 3D bubbly interface or a cleaner business tracker. Read My Mind helps your agent identify the intent, choose a professional perspective, consult the right tools and references, and check the actual result.
+## How it avoids generic AI-generated content
 
-| 30 expert roles | 55 visual directions and HUD specimens | 233 illustrated technical concepts | 89 plain-language mappings |
-|:---:|:---:|:---:|:---:|
-| Practical responsibilities, methods and checks | Game art, websites and complete gameplay HUDs | 185 cross-domain diagrams + 48 HUD components | Everyday phrasing mapped to technical concepts |
+**The agent checks its own answers and the work it produces, even if you never say “less AI”.** This is in the [main instructions](read-my-mind/SKILL.md#prevent-generic-ai-generated-work). You can inspect the [writing and content examples](read-my-mind/references/content-review.md), [design review](read-my-mind/references/design-review.md) and [research behind the checks](read-my-mind/references/evidence-library.md).
 
-**New in v2.2:** dedicated guides for Unreal Engine, game fun and player motivation, ethical monetization, 15 complete HUD patterns, an illustrated vocabulary, agent workflow coaching and prompt-to-result preference review.
+[![Before and after. A gardening game replaces irrelevant velocity and position readings with progress beside the plant.](docs/images/garden-detail.jpg)](https://github.com/Bh0ps/read-my-mind/releases/latest/download/design-clinic.html)
+
+In the garden, the player needs to know when to stop watering. If watering is instant, wet soil might be enough. In a rally, speed helps the driver brake. A birdwatcher might want an unobstructed view. **What decision does this display help someone make?**
+
+| If you keep getting… | The agent should… |
+|---|---|
+| The same floating HUD in every game | Trace each number to a real mechanic, move debugging data out of play and test when cues appear and clear. Preserve captions and access options. |
+| A wall of shiny cards on every website | Find the visitor's actual task. Put opening days, service area or the next useful action where people can find it. Test it on a narrow screen. |
+| Copy that could describe any business | Use facts the owner supplied, keep their voice and remove invented endorsements, statistics or urgency. |
+| Praise, filler or “all done” without proof | Answer the question first. State what changed, which checks ran and what still needs judgment. |
+| A melting product, floating camera or announcer voice | Protect the approved details and exact words. Review motion through cuts, direct a specific performance and listen to the finished mix. |
+
+These are quality checks. Visual patterns and turns of phrase cannot establish who made something. A requested neon HUD, maximalist layout, regional expression or deliberately synthetic voice still belongs.
+
+**[Download the interactive design clinic](https://github.com/Bh0ps/read-my-mind/releases/latest/download/design-clinic.html)** for eight side-by-side comparisons, zoomed details and a working watering exercise. Try stopping halfway and switching plants.
+
+<details>
+<summary>Compare a rally cockpit and a trades website</summary>
+
+![Rally game comparison preserving useful driving information](docs/images/rally-comparison.jpg)
+
+![Trades website comparison using a visitor’s decision and a clear next step](docs/images/joinery-comparison.jpg)
+
+[Read the decisions and checks](read-my-mind/references/design-clinic.md)
+
+</details>
 
 ## The vibe-coding origin story
 
 <p align="center">
-  <img src="docs/images/vibe-coding-inspiration.png" alt="Playful illustrated caricature of xQc yelling at a confused AI assistant" width="540">
-  <br><em>When the vibe is clear but the technical vocabulary isn't.</em>
+  <img src="docs/images/vibe-coding-inspiration.png" alt="Illustrated parody of xQc yelling at a confused coding assistant" width="440">
+  <br><em>“Do the code thing.”</em>
 </p>
 
-Inspired by [xQc's vibe-coding streams](https://www.youtube.com/watch?v=xn62VNS-IsM), and especially [this wonderfully chaotic slop-prompt clip](https://www.youtube.com/shorts/gzNIu1_665w). Watching someone try to explain a game to an AI in the middle of a full-blown streamer moment was hilarious and relatable. I thought: what if the agent could figure out the technical words, learn what you've liked before, and use the right professional approach when all you've got is a vague idea of what good looks like?
+[This xQc Short](https://www.youtube.com/shorts/gzNIu1_665w) captures the idea. Sometimes you know exactly how you want the game to feel and have absolutely no interest in learning the name of the thing that makes it happen.
 
-That's the joke, and that's the idea behind Read My Mind. The illustration is original AI-generated parody. This is an independent community project inspired by the streams.
+The [eight timestamped examples](read-my-mind/references/stream-examples.md) use public captions from four uploads. One correction changes when a countdown cue should fire. Another request doubles the size of buildings while reducing their number, which can still make the town more crowded. The guide shows what to preserve, what to clarify and what to test. Captions can mishear speech, and thinking aloud can include jokes and chat suggestions.
 
-## See it in action
+The [vibe-coding glossary](read-my-mind/references/vibe-coding.md) covers “cook”, “one-shot”, “swarm”, “send it”, “roll back” and other shorthand. Swarming a bug, swarming bees and a machine struggling under load call for different responses. If you request several agents, it covers separate responsibilities, shared dimensions, one person integrating the work and a final check. The host still controls which tools are available.
 
-| You say | Read My Mind helps the agent understand |
-|---|---|
-| “Make my building company's website proper, with soft 3D clickable boxes.” | A trades website with restrained clay-style UI, clear service navigation, genuine business details and a usable enquiry path. |
-| “I want a steampunk world, crisp pixel graphics and a bubbly HUD.” | A coherent industrial environment direction, deliberate pixel rendering choices and rounded, readable game-interface components. |
-| “This feels slow and clunky on my phone.” | Inspect real performance and input behavior, identify the bottleneck, make targeted improvements and verify responsive use. |
-| “Make this spreadsheet easier to run my business with.” | Discover the existing workflow, clarify data definitions, improve input and reporting structures, and check the calculations. |
-| “Do it in the style I usually like.” | Use relevant, accessible previous feedback and approved examples, account for the current project's context and identify meaningful uncertainty. |
+*Independent community project. The illustration is original AI-generated parody. No affiliation or endorsement is implied.*
 
 ## Installation
 
-Choose your host. The same `read-my-mind/` folder contains the instructions, specialist references and visual assets.
+1. **[Download read-my-mind.zip](https://github.com/Bh0ps/read-my-mind/releases/latest/download/read-my-mind.zip)** from the [latest release](https://github.com/Bh0ps/read-my-mind/releases/latest). GitHub’s source archive contains the entire repository.
+2. For a local install, extract the `read-my-mind` folder to **one** location below. For Claude's upload interface, use the ZIP directly.
+3. Check that `SKILL.md` sits immediately inside `read-my-mind`. Reload your skills or start a fresh session if needed. When upgrading, save local edits before replacing the old skill folder.
 
-### Option 1 — Download the ZIP
+| Host | Personal installation | In one project | Explicit invocation |
+|---|---|---|---|
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/read-my-mind/` | `.agents/skills/read-my-mind/` | `$read-my-mind` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/read-my-mind/` | `.claude/skills/read-my-mind/` | `/read-my-mind` |
 
-1. [Download `read-my-mind.zip`](https://github.com/Bh0ps/read-my-mind/releases/latest/download/read-my-mind.zip).
-2. Extract its `read-my-mind/` folder for a local installation. Choose **one** of the personal or project locations below, or upload the ZIP directly to Claude.
+On Windows, `~` means your home folder. You can also ask the agent to “use Read My Mind”. Automatic activation depends on the host.
 
-| Host | Personal installation | Project installation |
-|---|---|---|
-| **Codex** | `~/.agents/skills/read-my-mind/` | `.agents/skills/read-my-mind/` |
-| **Claude Code** | `~/.claude/skills/read-my-mind/` | `.claude/skills/read-my-mind/` |
+**Claude web and desktop** support custom skills on eligible accounts. Enable the required capabilities, then choose **Plugins → Add → Upload plugin**. If your sidebar has **Customize**, use **Customize → Skills → + → Create skill → Upload a skill**. [Claude’s setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) describes account and organization settings.
 
-The resulting folder should contain `SKILL.md` directly. On Windows, `~` refers to your user home directory. If the skill does not appear, restart your agent or reload its skills where supported.
+<details>
+<summary>Optional installation with the Vercel skills CLI</summary>
 
-**Codex:** invoke `$read-my-mind` followed by your request, or ask Codex to use Read My Mind when interpreting your project.
+The third-party [skills CLI](https://github.com/vercel-labs/skills) runs through Node.js. Review the tool before using it. Choose the command for your host. Add `-g` for a personal install.
 
-**Claude Code:** invoke `/read-my-mind` followed by your request, or ask Claude Code to use Read My Mind when it matches the task.
-
-**Claude web / desktop:** if custom skills are available for your account, enable code execution where required. Open **Plugins → Add → Upload plugin** and choose the release ZIP. If your sidebar still shows Customize, use **Customize → Skills → + → Create skill → Upload a skill**. Then ask Claude to use Read My Mind. The ZIP contains the skill folder at its root. Eligible Claude Code versions can also sync enabled account skills when signed into the same Claude account.
-
-Official guides: [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude custom skill upload](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
-
-### Option 2 — Install from the skills CLI
-
-The third-party [Vercel skills CLI](https://github.com/vercel-labs/skills) can copy the skill into your project's agent directory. Requires Node.js 22.20 or newer. Review the repository and CLI source before installing.
-
-```bash
+```sh
 # Codex
 npx skills add Bh0ps/read-my-mind --skill read-my-mind -a codex
 
@@ -87,62 +90,98 @@ npx skills add Bh0ps/read-my-mind --skill read-my-mind -a codex
 npx skills add Bh0ps/read-my-mind --skill read-my-mind -a claude-code
 ```
 
-Add `-g` for a personal installation across projects. The CLI is optional. The ZIP/manual route requires no package manager.
+</details>
 
-## How it works
+## Try it in your project
 
-Read My Mind supplies a focused interpretation and execution guide, then loads the references relevant to the specific request.
-
-```mermaid
-flowchart LR
-    A[Plain-English request] --> B[Project and preference evidence]
-    B --> C[Technical intent and expert perspective]
-    C --> D[Targeted tools and references]
-    D --> E[Implementation and observable checks]
+```text
+Read my mind. People keep turning up at my shop on the wrong day.
+Fix the page. Most of them use their phones.
 ```
 
-1. **Understand your goal.** Inspect the current project, the intended result, the audience and any constraints that matter.
-2. **Personalize with evidence.** Prefer your current directions, relevant corrections and approved previous examples when the host can supply them.
-3. **Choose expertise.** Select the professional responsibilities and techniques needed for the task, such as a gameplay programmer, technical artist or trades website specialist.
-4. **Route to useful tools.** Consult the capability directory and relevant references, choose available skills or tools, and adapt to the existing project.
-5. **Coach and track.** When a complex project needs direction, suggest the right host planning or goal feature and a GitHub-flavored Markdown checklist with a measurable finish line.
-6. **Deliver and verify.** Make practical reversible choices, ask only material unresolved questions, produce the requested result and check it through appropriate previews or tests.
+```text
+Read my mind. It only lags the first time the fireworks go off.
+Keep the festival look and find out why.
+```
 
-### Professional reference library
+```text
+Read my mind. Same narrator and every single word. Talk like you're
+beside one friend. Let me hear the tricky line before doing the whole chapter.
+```
 
-The 30 expert roles are organized into six domain guides. Each covers relevant evidence, responsibilities, workflow, technical terminology, tools to consider and verification.
+### What the agent can learn about you
 
-| Domain | Example specialties |
-|---|---|
-| [Web and business websites](read-my-mind/references/experts/web.md) | Trades sites, frontend development, UX/UI and local discovery |
-| [Gameplay and game development](read-my-mind/references/experts/games.md) | Gameplay, physics, environment, rendering, UI, engines and performance |
-| [Software](read-my-mind/references/experts/software.md) | Full-stack architecture, debugging, infrastructure and application delivery |
-| [Creative work](read-my-mind/references/experts/creative.md) | Brand, visuals, video and content production |
-| [Business and data](read-my-mind/references/experts/business-data.md) | Analysis, reporting, spreadsheets, commerce and workflow improvement |
-| [Physical and learning projects](read-my-mind/references/experts/physical-learning.md) | CAD, prototypes, documentation and educational material |
+It starts with your request, the current project and corrections. It can use [relevant earlier approvals](read-my-mind/references/preference-evidence.md) when your host makes them available. “I like that one because I can read it outside” is better evidence than an old unreviewed draft. A preference for one client stays with that client.
 
-See the [expert routing guide](read-my-mind/references/expert-routing.md), [plain-language domain map](read-my-mind/references/domain-language.md) and [tool directory](read-my-mind/references/tool-directory.md) for detailed coverage. Tool names are discoverable examples. Your agent chooses from the capabilities actually available to it.
+It works on the first day with no history. Installing the skill gives it **no new access to other chats, projects or accounts**. It does not collect a profile or upload your prompts. You can explicitly ask for a [private prompt-to-result review](read-my-mind/references/prompt-review.md) using the history you choose to make available. Approval of a design never authorizes spending or publishing.
+
+For larger projects, the [workflow guide](read-my-mind/references/agent-workflow.md) covers GitHub Markdown checklists, resuming after a break and when to suggest `/plan` or a bounded `/goal` on supported hosts. A simple question should still get a simple answer.
+
+## AI video and voice
+
+[![Production lab with a striped ball about to pass behind a teal arch and buttons to inspect the shot frame by frame](docs/images/production-lab.jpg)](https://github.com/Bh0ps/read-my-mind/releases/latest/download/production-lab.html)
+
+**[Download the offline production lab](https://github.com/Bh0ps/read-my-mind/releases/latest/download/production-lab.html)** · [Direct a shot](read-my-mind/references/ai-video.md) · [Direct a voice](read-my-mind/references/ai-voice.md) · [Film and audio references](read-my-mind/references/media-references.md)
+
+- **Motion.** Step through three original silent 1080p Blender studies. Watch a striped ball pass behind an arch, compare reflections on a glazed cup and inspect the first contact of a bouncing ball. Use the same checks to review generated footage.
+- **Voice.** Listen to six synthetic Kokoro takes. Compare casting, an editable warning and two readings that differ only in punctuation. Both readings can match a transcript and still miss the intended emotion.
+- **Game performance.** Change a single slow frame and see how a game averaging 68 FPS can still hitch.
+- **Art details.** Inspect six full-resolution pairs covering visual continuity, sound direction, level scale, particle effects, shared asset design and writing for a business.
+
+The lab is a separate download. The skill includes the production guides and a [library of 62 external links](read-my-mind/references/media-references.md) to films, demonstrations, listening studies, documentation and research. It can guide tools available in your project. It includes no model weights, paid credits or voices cloned from a reference. Natural quality depends on the brief and the take. Preserve consent, required disclosures and provenance. No detector result is promised.
+
+<details>
+<summary>Preview the listening room, frame-time explorer and art studies</summary>
+
+![Matched train-line voice takes with transcripts and durations](docs/images/voice-studies.jpg)
+
+![Frame-time chart with a single 80 millisecond frame](docs/images/frame-time.jpg)
+
+![Full-resolution station continuity study](docs/images/field-notes-preview.jpg)
+
+[Media sources and individual files](docs/studio/README.md)
+
+</details>
 
 ## Visual atlases
 
-All four atlases are included in the download. Open their HTML files in a browser to browse styles, search terminology and inspect the construction of each scene or interface. The associated Markdown references let the agent consult the same visual concepts while working on a project.
+These five offline HTML tools are included in the skill. The links download self-contained copies you can open directly in a modern browser. No sign-in, server or installation is required to browse them.
 
-### Game Art Style Atlas
+| Download | Explore | Read the agent guide |
+|---|---|---|
+| [Design clinic](https://github.com/Bh0ps/read-my-mind/releases/latest/download/design-clinic.html) | Eight before-and-after comparisons and a playable interaction | [Design decisions](read-my-mind/references/design-clinic.md) |
+| [Game HUD atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html) | 16 complete scenes and 48 illustrated terms, including a quiet view without permanent instruments | [HUD decisions](read-my-mind/references/game-huds.md) |
+| [Game art atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-art-style-atlas.html) | 20 styles and 60 details, including steampunk, pixel art and cel shading | [World art](read-my-mind/references/art-styles.md) |
+| [Website and game UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html) | 20 interface styles with 60 details across 11 web and nine game examples | [Interface styles](read-my-mind/references/ui-styles.md) |
+| [Illustrated terminology](https://github.com/Bh0ps/read-my-mind/releases/latest/download/visual-terminology-atlas.html) | 185 diagrams for engines, design, software, business and production | [Vocabulary index](read-my-mind/references/visual-terminology.md) |
 
-<img src="docs/images/art-gallery-desktop.png" alt="Game Art Style Atlas with searchable steampunk, dieselpunk, solarpunk and cyberpunk style cards" width="100%">
+![Gallery of game HUD styles with different instruments and player needs](docs/images/hud-styles-desktop.png)
 
-<img src="docs/images/art-detail-desktop.png" alt="Steampunk detail inspector with brass machinery, close-up thumbnails and technical art terminology" width="100%">
+<details>
+<summary>Inspect the art, UI, HUD and vocabulary tools</summary>
 
-Twenty game-art directions cover steampunk, pixel art, low-poly, voxel, hand-painted fantasy, cel shading, painterly and more. Each contains a world scene, three labeled detail close-ups, technical characteristics, material and rendering choices, and production checks.
+![Game art gallery](docs/images/art-gallery-desktop.png)
 
-**[Download the standalone art atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-art-style-atlas.html)** · Open locally: `read-my-mind/assets/game-art-style-atlas.html` · [Technical style guide](read-my-mind/references/art-styles.md)
+![Steampunk detail viewer](docs/images/art-detail-desktop.png)
+
+![Web and game interface gallery](docs/images/ui-gallery-desktop.png)
+
+![Interface detail inspector](docs/images/ui-detail-desktop.png)
+
+![Illustrated HUD terms](docs/images/hud-glossary-desktop.png)
+
+![Illustrated vocabulary gallery](docs/images/visual-terms-gallery-desktop.png)
+
+![Technical vocabulary detail](docs/images/visual-terms-inspector-desktop.png)
+
+</details>
 
 <details>
 <summary>Explore all five original game-art reference boards</summary>
 
 #### Worldbuilding aesthetics
 
-![Steampunk, dieselpunk, solarpunk and cyberpunk: four original environment concepts and material close-ups](read-my-mind/assets/art-styles/board-01.png)
+![Steampunk, dieselpunk, solarpunk and cyberpunk with four original environment concepts and material close-ups](read-my-mind/assets/art-styles/board-01.png)
 
 #### Geometric and retro media
 
@@ -164,96 +203,28 @@ The boards are original AI-generated reference illustrations for this skill. The
 
 </details>
 
-### Website and Game UI Style Atlas
+## Specialist guides
 
-<img src="docs/images/ui-gallery-desktop.png" alt="UI Style Atlas with Flat Minimal, Claymorphism and Glassmorphism interface examples" width="100%">
+The 30 reference guides contain over 500 distinct external links, from technical documentation and research to worked examples and time-stamped clips. The skill consults them selectively.
 
-<img src="docs/images/ui-detail-desktop.png" alt="Claymorphism inspector showing an enlarged UI button with diffuse depth and technical component notes" width="100%">
+The [40 professional roles](read-my-mind/references/expert-routing.md) explain what to inspect, which technical terms matter and how to check the work. The core instructions direct the agent to open only relevant material. A role supplies professional methods without claiming credentials.
 
-Explore 11 web and application interfaces plus nine game UI directions. Every specimen has three actual component-level close-ups. The browser examples demonstrate materials, typography, spacing, controls and interaction patterns, including soft 3D, glass, pixel, fantasy, sci-fi and tactical HUD directions.
+| What you're working on | Useful starting points |
+|---|---|
+| Games | [Gameplay and engineering](read-my-mind/references/experts/games.md), [fun, progression and ethical monetization](read-my-mind/references/game-design-and-monetization.md), [Unreal Engine](read-my-mind/references/unreal-engine.md), [optimization](read-my-mind/references/game-performance.md) |
+| Websites or products | [Trades sites, product design and local search](read-my-mind/references/experts/web.md), [software and testing](read-my-mind/references/experts/software.md) |
+| Writing and creative work | [Art, video and audio](read-my-mind/references/experts/creative.md), [copy and editing](read-my-mind/references/content-review.md) |
+| A business or community | [Operations and data](read-my-mind/references/experts/business-data.md), [accessibility, service design, localization and support](read-my-mind/references/experts/services.md) |
+| Learning or making things | [Teaching, documentation, fabrication and CAD](read-my-mind/references/experts/physical-learning.md), [different audiences and contexts](read-my-mind/references/people-and-context.md) |
 
-**[Download the standalone UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html)** · Open locally: `read-my-mind/assets/ui-style-atlas.html` · [Technical UI style guide](read-my-mind/references/ui-styles.md)
-
-### Game HUD Atlas
-
-<img src="docs/images/hud-styles-desktop.png" alt="Game HUD Atlas with original examples of tactical shooters, fantasy action RPGs, sci-fi and more" width="100%">
-
-<img src="docs/images/hud-glossary-desktop.png" alt="HUD technical vocabulary with individual illustrations and practical design notes" width="100%">
-
-Fifteen complete, original HUD specimens span genre and style patterns including minimalist, diegetic, tactical, colorful, fantasy, racing and accessible mobile controls. Forty-eight dedicated illustrated HUD terms explain components, layout, state feedback, navigation, input and accessibility. Browse by category and inspect each picture at full size.
-
-**[Download the standalone HUD atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html)** · [HUD design guide](read-my-mind/references/game-huds.md)
-
-### Illustrated Technical Vocabulary
-
-<img src="docs/images/visual-terms-gallery-desktop.png" alt="Illustrated vocabulary atlas with original technical diagrams for game design, engine features and agent workflows" width="100%">
-
-<img src="docs/images/visual-terms-inspector-desktop.png" alt="Expanded visual terminology diagram inspector with definition and use guidance" width="100%">
-
-Explore 185 original concept pictures across nine disciplines, including game design, monetization, gameplay systems, Unreal Engine, rendering, UI, software, data and workflow. Every indexed term has a diagram, a plain-English definition and practical advice. For example, [global illumination](read-my-mind/assets/technical-terms/global-illumination.png) illustrates bounced light and [core game loop](read-my-mind/assets/technical-terms/core-loop.png) shows how player actions and outcomes connect.
-
-**[Download the standalone terminology atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/visual-terminology-atlas.html)** · [Illustrated terminology index](read-my-mind/references/visual-terminology.md)
-
-## Game development and the agent workflow
-
-The game-focused guides help your agent translate “make it fun” into a playable core loop, clear feedback, motivating progression, meaningful choices, onboarding, accessible controls and actual playtests. They explain game economy balance and optional, transparent monetization appropriate to the audience and platform. The Unreal Engine reference covers Blueprint, C++, enhanced input, UMG and CommonUI, GAS, multiplayer, Lumen, Nanite, Niagara, native profiling and packaging, with official documentation links and observable finish checks.
-
-- [Game design, fun, progression and monetization](read-my-mind/references/game-design-and-monetization.md)
-- [Unreal Engine specialist guide](read-my-mind/references/unreal-engine.md)
-- [Agent workflow and GitHub Markdown checklist guide](read-my-mind/references/agent-workflow.md)
-- [Prompt-to-result review and preference learning](read-my-mind/references/prompt-review.md)
-
-On supported Codex surfaces, the skill can suggest `/plan` for uncertain projects or `/goal` for sustained work with a verifiable stopping condition. It guides users toward better prompts and tracks substantial tasks with concrete checkboxes. Claude Code uses its own supported planning and task mechanisms. It can help you choose a mode without requiring you to learn the technical command first.
-
-## Personalization and compatibility
-
-Read My Mind uses the host's available conversation context, approved project evidence and relevant memory, subject to the host's controls and your permissions. It weighs explicit corrections and approved results according to their relevance, recency and scope. Old decisions don't grant new permissions to publish, spend, delete or share. When you request a history review, it compares original prompts, actual outputs, corrections and direct approval, recognizes scope-specific acceptance and translates supported patterns into better decisions.
-
-The skill can still work from your current brief and project when saved history is unavailable. It doesn't contain a personal profile or an independent service that collects your chats. Preferences can be saved through supported host memory facilities when you explicitly ask. Cross-project recall depends on the platform and account settings.
-
-The shared `SKILL.md` and supporting files follow the Agent Skills format. Codex installation and skill discovery have been verified. The shared skill layout, metadata, relative references and package size were checked against Claude’s documented Agent Skills format. A live Claude session was unavailable for behavioral testing. Tools, memory and the ability to render or modify a project may vary between Claude Code, Claude web/desktop and Codex.
+[Everyday vocabulary](read-my-mind/references/domain-language.md) · [Tool directory](read-my-mind/references/tool-directory.md) · [Evidence library](read-my-mind/references/evidence-library.md) · [Research notes](docs/RESEARCH.md)
 
 ## Verification and trust
 
-The downloadable skill consists of readable instructions, references, local HTML/CSS/JavaScript gallery examples and image assets. It ships without an executable installer or required runtime dependencies. The visual atlases open local assets. The UI inspector offers an optional click-to-copy phrase.
+The ZIP contains readable instructions, a license, YAML, pictures and local HTML with inline JavaScript. No executable installer or required runtime dependencies. The optional copy button in the UI inspector copies a visible phrase. Review [the main instructions](read-my-mind/SKILL.md) and your host’s tool permissions before installing.
 
-| Check | Result |
-|---|---|
-| Skill validation and Codex discovery | Passed |
-| Art atlas browser checks | All 20 styles and 60 details passed |
-| UI atlas browser checks | All 20 styles and 60 details passed |
-| Gallery usability | Desktop/mobile layouts, search, filters, keyboard/dialog behavior and focus checks passed |
-| Task forward-tests | [12 synthetic v2.2 cases](docs/V2.2-EVALUATION.md) evaluated through Codex CLI with the staged instructions supplied as context. |
-| HUD atlas browser checks | All 15 specimens and 48 illustrated terms loaded; search, filters, details and responsive layouts passed. |
-| Technical vocabulary browser checks | 185 individual images, searchable categories, modal inspection and responsive layout validated. |
-| Released archive inspection | Passed: 278 files exactly match the ZIP, 417 resolved Markdown links, 253 PNGs and four HTML atlases. |
-| Antivirus scan | Three Microsoft Defender custom scans found no threats on 21 December 2026 UTC. See the exact signature and artifact checksums. |
+- [Release verification and Microsoft Defender scan](docs/SECURITY-VERIFICATION.md) · [SHA-256 checksums](https://github.com/Bh0ps/read-my-mind/releases/latest/download/SHA256SUMS.txt). A clean scan is a point-in-time result.
+- [v2.3 evaluation](docs/V2.3-EVALUATION.md) includes two implemented fixtures, 14 other scenarios, browser checks, corrections and limitations. The package was checked against the Agent Skills format. Live Claude behavior remains unverified.
+- [Source and brand assets](docs/BRAND.md) · [MIT license](LICENSE). Linked third-party examples retain their own terms.
 
-See [Security and verification](docs/SECURITY-VERIFICATION.md) for scope, reproducibility steps, the scan evidence and release checksums. Antivirus findings are point-in-time results. Review the skill instructions and only allow access appropriate to your task.
-
-For the research rationale and evaluation examples, see [Design and evaluation notes](docs/RESEARCH.md) and [v2.2 behavioral evaluation](docs/V2.2-EVALUATION.md). Reusable source files and [brand assets](docs/BRAND.md) are included for inspection.
-
-The browser tests demonstrate atlas interactions; the synthetic behavioral evaluations assess agent responses with staged skill instructions, and do not establish live project implementation outcomes. Results on your real projects depend on available evidence, project tools and the model. The illustrated interfaces and game scenes are reference material.
-
-## Give it a try
-
-```text
-Read my mind. I want a clean, professional website for my construction company,
-with buttons that feel tactile and a clear way to get a quote.
-```
-
-```text
-Read my mind. My game needs to feel like an overgrown, industrial world,
-with crisp pixel-style graphics and a bubbly but usable HUD.
-```
-
-```text
-Read my mind. Make this dashboard easier to use and more like the designs
-I've approved before.
-```
-
-If the skill improves your workflow, star the repository. Useful feedback is a short plain-English prompt, the agent host, what you expected and what actually happened. Keep example project data sanitized when opening an issue.
-
-## License
-
-See [LICENSE](LICENSE) for terms covering the skill and distributed assets.
+If you try it, a useful issue includes a short sanitized request, your host, what you expected and what actually happened. Leave out personal material, secrets and private project files.

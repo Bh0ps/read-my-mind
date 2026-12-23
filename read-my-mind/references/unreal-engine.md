@@ -1,5 +1,9 @@
 # Unreal Engine specialist reference
 
+Use the [performance guide](game-performance.md) to link the reported moment to an Unreal Insights trace, an experiment and an equivalent packaged-build check.
+
+For player-facing UMG or CommonUI, first apply [the HUD decision test](game-huds.md) and choose a real gameplay source. Keep debug strings, raw vectors and performance counters out of the default player view. Inspect ownership across possession changes and check both editor play and the intended build where available.
+
 Use this guide if the current project uses Unreal Engine or the user requests Unreal-specific advice. Translate everyday descriptions into the engine systems that can solve the problem, then demonstrate the intended experience. The [game development expert guide](experts/games.md), [game-art style reference](art-styles.md) and [UI style reference](ui-styles.md) supply design direction across engines. Use the existing project's systems wherever possible.
 
 For focused work, find the relevant section by its heading. Project discovery and gameplay ownership establish architecture. Blueprint/C++ and controls covers interactions, physics, AI and GAS. Multiplayer covers replicated and persistent state. Stylish game HUDs covers UMG and CommonUI. Game art covers materials, lighting, rendering and world building. Animation, VFX and audio covers moment-to-moment feedback. Debug, optimize, test and package covers native verification and release builds.

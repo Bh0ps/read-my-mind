@@ -1,4 +1,4 @@
 interface:
   display_name: "Read My Mind"
-  short_description: "Understand plain English and choose expert workflows"
-  default_prompt: "Use $read-my-mind to understand my plain-English request, use relevant preferences and examples, pick the right expert tools, and carry the work through verification."
+  short_description: "Turn rough ideas and feedback into work that fits"
+  default_prompt: "Use $read-my-mind to work out what I mean from the brief, project and relevant preferences, choose the right tools, do the work and check the result."

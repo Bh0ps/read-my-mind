@@ -1,5 +1,7 @@
 # Game art styles and visual direction
 
+A style example is useful for material, composition and light. Keep the project’s own subjects and world rules. Test focal clarity under the actual camera, movement, time of day and [HUD](game-huds.md). For repetitive compositions, use the [design review](design-review.md).
+
 Use this reference when the user describes how a game should look, asks for an art style, shows an aesthetic reference, or wants help identifying the terminology. The five boards contain original generated illustrations to help distinguish the styles. They are art-direction references, not playable scenes or evidence that any engine achieved the look.
 
 Open the [interactive Game Art Style Atlas](../assets/game-art-style-atlas.html) to browse the 20 scenes, inspect the three close-ups per style, and view their technical breakdowns. For a specific request, read the matching style section and inspect its board or corresponding atlas card. Use the [UI style reference](ui-styles.md) separately when the request involves menus, HUDs, controls or website interfaces.

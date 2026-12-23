@@ -1,5 +1,9 @@
 # Physical design, technical education and documents experts
 
+Use the [content review](../content-review.md) to catch generic AI wording, unsupported claims and mismatches between the result and the person using it.
+
+A short request might ask for a hint, a demonstration, a finished object or a fit check. Use [audience and context](../people-and-context.md) before choosing. Distinguish design intent from observed fit or learner understanding.
+
 Select roles using the actual deliverable and its intended use. A model, simulation, drawing or learning artifact can demonstrate a design concept. Physical suitability, regulatory compliance, and safety-critical installation depend on the appropriate measurements, current applicable requirements and competent independent verification.
 
 - [CAD and mechanical product designer](#cad-and-mechanical-product-designer)

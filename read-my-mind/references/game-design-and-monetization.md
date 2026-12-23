@@ -64,6 +64,8 @@ An authored puzzle can offer agency through reasoning about clues, even if it ha
 
 **Flow** describes concentrated engagement. The GameFlow framework applies concepts of attention, skill, challenge, feedback, control and social experience to games. [Sweetser and Wyeth, 2005](https://doi.org/10.1145/1077246.1077253).
 
+Use the [genre-specific GameFlow follow-up](https://ojs.aut.ac.nz/journal-of-creative-technologies/index.php/JCT/article/view/16) as an example of turning a general principle into a test. In a real-time strategy game, assess whether players can see a resource shortage and act before a production queue stalls. In a quiet exploration game, check whether a landmark can guide the next choice without an intrusive prompt. Ask players what they thought would happen, then compare it to what they actually did. A heuristic cannot substitute for playing.
+
 ```text
                          Player skill
                      Low        Medium       High

@@ -1,5 +1,7 @@
 # UI style taxonomy for websites, applications and games
 
+Before choosing a visual treatment, check [the paired designs](design-clinic.md) and [recurring design problems](design-review.md) if the user dislikes a generic result. Keep the existing design system and requested aesthetic where they serve the task. Test a real action, a failure and an alternate input.
+
 Use this reference when the user describes how an interface should look, feel or behave, asks to explore design directions, or refers to an unfamiliar visual style. Match the user's words and reference images to the closest design vocabulary, then apply relevant traits to the actual product and audience. These names are a practical vocabulary rather than a fixed taxonomy; hybrid styles are common.
 
 Open the [interactive UI Style Atlas](../assets/ui-style-atlas.html) to compare 20 original, inspectable website/app and game UI specimens. Read the matching style card below for the visual language, implementation, accessibility and verification details; use the [game-art style atlas](art-styles.md) for world aesthetics and rendering.

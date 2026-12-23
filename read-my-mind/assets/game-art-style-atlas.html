@@ -186,7 +186,7 @@
             <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
             <output id="zoom-percent" aria-live="polite">100%</output>
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-            <button class="reset" type="button" id="zoom-reset" aria-label="Reset zoom">Fit</button>
+            <button class="reset" type="button" id="zoom-reset" aria-label="Fit image to viewer">Fit</button>
           </div>
         </div>
         <p class="view-copy" id="view-copy" aria-live="polite"></p>
@@ -276,7 +276,7 @@
       for (const {entry,index} of filtered) {
         const boardIndex = Math.floor(index/4), views = describeViews(index);
         const button = makeButton('card','');
-        button.setAttribute('aria-label',`Inspect ${entry.title}: ${entry.subtitle}`);
+        button.setAttribute('aria-haspopup','dialog');
         button.dataset.index = index;
         const scene = make('div','card-scene'); scene.append(crop(boardIndex,views[1].rect));
         const strip = make('div','thumbnail-strip');

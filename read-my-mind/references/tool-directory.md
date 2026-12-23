@@ -1,5 +1,11 @@
 # Tool and capability directory
 
+When the user names a method such as a [swarm](vibe-coding.md), check which problem it would solve. For [game profiling](game-performance.md), [video generation](ai-video.md) and [synthesized speech](ai-voice.md), use the platform-specific tools and verification steps in those guides. [Watch and listen](media-references.md) for examples.
+
+Use the [content review](content-review.md) to catch generic AI wording, unsupported claims and mismatches between the result and the person using it.
+
+For the review question “does this belong here?”, use [design review](design-review.md). For research sources grouped by decision, see [the evidence library](evidence-library.md). Prefer an existing workflow that can inspect a real state change.
+
 Use this lookup when a user describes an outcome without knowing the tools or technology. The directory describes capabilities and examples rather than mandatory dependencies. An installation may expose different skill names, tools, permissions and versions. Select only what produces or verifies the user's actual deliverable.
 
 ## Find the real toolchain first

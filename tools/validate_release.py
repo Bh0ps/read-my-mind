@@ -2,24 +2,28 @@
 """Read-only structural checks for a Read My Mind skill and optional ZIP."""
 
 import argparse
+import base64
 import hashlib
+import json
 import re
 import stat
 import struct
 import sys
+import wave
 import zipfile
 import zlib
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 
-ALLOWED_SUFFIXES = {".md", ".yaml", ".html", ".png"}
+ALLOWED_SUFFIXES = {".md", ".yaml", ".html", ".png", ".jpg"}
 EXPECTED_BOARDS = {
     f"assets/art-styles/board-{i:02}.png" for i in range(1, 6)
 }
 EXPECTED_ATLASES = {
-    "assets/game-art-style-atlas.html", "assets/ui-style-atlas.html",
+    "assets/design-clinic.html", "assets/game-art-style-atlas.html", "assets/ui-style-atlas.html",
     "assets/game-hud-atlas.html", "assets/visual-terminology-atlas.html",
 }
 SUSPICIOUS_SCRIPT = {
@@ -175,6 +179,60 @@ def check_png(path):
     raise ValidationError(f"PNG end chunk missing: {path.name}")
 
 
+def check_jpeg(path):
+    """Check the envelope and dimensions. Pixel decoding is a separate browser test."""
+    data = path.read_bytes()
+    require(data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"),
+            f"Missing JPEG markers: {path.name}")
+    pos = 2
+    size = None
+    while pos + 4 <= len(data):
+        require(data[pos] == 255, f"Bad JPEG marker: {path.name}")
+        marker = data[pos+1]
+        length = int.from_bytes(data[pos+2:pos+4], "big")
+        require(2 <= length <= len(data)-pos-2, f"Truncated JPEG segment: {path.name}")
+        if marker in {0xC0, 0xC1, 0xC2}:
+            require(length >= 8 and size is None, f"Bad JPEG frame: {path.name}")
+            size = struct.unpack_from(">HH", data, pos+5)
+        if marker == 0xDA:
+            expected = (924, 840) if path.parent.name == "field-notes" else (720, 1280)
+            require(size == expected, f"Unexpected example size: {path.name}")
+            return
+        pos += 2 + length
+    raise ValidationError(f"Missing JPEG scan: {path.name}")
+
+
+def check_comparisons(root, files):
+    def read_data(name, key):
+        data = (root / "assets" / name).read_text(encoding="utf-8")
+        marker = f"const {key} = "
+        require(data.count(marker) == 1, f"Missing gallery data: {name}")
+        return json.JSONDecoder().raw_decode(data.split(marker, 1)[1])[0]
+
+    atlas = read_data("game-hud-atlas.html", "entries")
+    cases = read_data("design-clinic.html", "cases")
+    scenes, terms = atlas["scenes"], atlas["terms"]
+    require(len(scenes) == 16 and len(terms) == 48 and len(cases) == 8,
+            "Unexpected HUD scene, term or comparison count")
+    for group, width in [(scenes, 11), (terms, 7), (cases, 14)]:
+        require(all(len(row) == width and all(isinstance(s, str) and s.strip()
+                    for s in row) for row in group), "Incomplete example record")
+        require(len(set(row[0] for row in group)) == len(group), "Duplicate example ID")
+    scene_pics = {s[0] for s in scenes}
+    term_pics = {s[0] for s in terms}
+    pairs = {p for c in cases for p in c[4:6]}
+    require(all(c[4] != c[5] and c[6] != c[7] for c in cases),
+            "Each pair needs two distinct pictures and descriptions")
+    require(len(pairs) == 16 and len(pairs & scene_pics) == 3, "Unexpected shared images")
+    refs = scene_pics | term_pics | pairs | {"design-clinic/idle-garden.jpg"}
+    assets = {k[7:] for k in files if k.startswith(
+        ("assets/game-huds/", "assets/design-clinic/"))}
+    require(refs == assets, "Gallery files and example records disagree")
+    require(len({sha256((root / "assets" / f).read_bytes()) for f in refs}) == len(refs),
+            "Duplicate gallery picture")
+    print("Examples OK: 16 scenes, 48 HUD terms, 8 before/after pairs and the demo")
+
+
 class AtlasParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -270,12 +328,93 @@ def check_zip(path, files, slug):
     print(f"ZIP SHA-256: {sha256(path.read_bytes())}")
 
 
+def check_studio(destination):
+    """Verify every embedded source, its position in the player and sample metadata."""
+    root = Path(__file__).resolve().parents[1] / "docs"
+    studio = root / "studio"
+    source = studio / "production-lab.html"
+    check_atlas(source)
+    actual = (destination / source.name).read_text(encoding="utf-8")
+    expected = source.read_text(encoding="utf-8")
+    clips = ["roll.mp4", "cup.mp4", "bounce.mp4"]
+    takes = json.loads((studio / "listening-notes.json").read_text(encoding="utf-8"))["takes"]
+    audio = [f"{pair}-{side}.wav" for pair in ("train", "oven", "turn") for side in "ab"]
+    require(sorted(t["file"] for t in takes) == sorted(audio), "Voice sample list differs")
+    for t in takes:
+        path = studio / t["file"]
+        require(sha256(path.read_bytes()) == t["sha256"], f"Voice digest differs for {path.name}")
+        with wave.open(str(path), "rb") as wav:
+            require(wav.getnchannels() == 1 and wav.getsampwidth() == 2
+                    and wav.getframerate() == t["rate"] == 24000
+                    and wav.getnframes() == round(t["seconds"] * wav.getframerate()),
+                    f"Voice metadata differs for {path.name}")
+        require(t["text"] in expected, f"Missing transcript for {path.name}")
+    photos = [f"../images/field-notes/{name}.png"
+              for name in ("station", "sound", "town", "festival", "swarm", "shops")]
+    assets = {sha256((studio / rel).read_bytes()): rel for rel in clips + audio + photos}
+    require(len(assets) == 15, "Duplicated lab inputs")
+    found = set()
+
+    def restore(match):
+        mime, blob = match.groups()
+        rel = assets.get(sha256(base64.b64decode(blob, validate=True)))
+        require(rel is not None and rel not in found, "Unknown or repeated lab asset")
+        require(mime == {".mp4": "video/mp4", ".wav": "audio/wav", ".png": "image/png"}[Path(rel).suffix],
+                f"Wrong data type for {rel}")
+        found.add(rel)
+        return f'"{rel}"'
+
+    restored = re.sub(r'"data:(video/mp4|audio/wav|image/png);base64,([A-Za-z0-9+/=]+)"', restore, actual)
+    require(restored == expected and found == set(assets.values()), "Lab content differs from original")
+    print("Offline OK: production-lab.html, 3 video clips, 6 synthetic voices and 6 art studies")
+
+
+def check_downloads(destination, files, slug):
+    """Check all standalone files and every embedded image against the source."""
+    def read_atlas(path):
+        content = path.read_text(encoding="utf-8-sig")
+        parser = AtlasParser()
+        parser.feed(content)
+        parser.close()
+        require(not parser.issues, f"Unexpected resource in {path.name}")
+        require(len(parser.scripts) == 1, f"Expected one inline script in {path.name}")
+        return content
+
+    entries = ["read-my-mind.zip"] + [Path(item).name for item in sorted(EXPECTED_ATLASES)]
+    entries.append("production-lab.html")
+    ledger = (destination / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
+    expected = [sha256((destination / name).read_bytes()) + "  " + name for name in entries]
+    require(sorted(ledger) == sorted(expected), "Download checksums or names differ")
+    check_zip(destination / entries[0], files, slug)
+    total = sum(p.stat().st_size for p in files.values())
+    require(total < 30_000_000, "Skill exceeds the uncompressed size budget")
+    print(f"Uncompressed size: {total:,} bytes")
+    for item in sorted(EXPECTED_ATLASES):
+        source = read_atlas(files[item])
+        download = read_atlas(destination / Path(item).name)
+        local_pattern = r'(?:"|\x27)((?:game-huds|art-styles|technical-terms|design-clinic)/[a-z0-9-]+[.](?:png|jpg))(?:"|\x27)'
+        local = re.findall(local_pattern, source)
+        require(not re.search(local_pattern, download),
+                f"Relative picture still present in {item}")
+        expected = Counter(sha256(files["assets/" + key].read_bytes()) for key in local)
+        embedded = re.findall(r'data:image/(?:png|jpeg);base64,([A-Za-z0-9+/=]+)', download)
+        actual = Counter(sha256(base64.b64decode(value, validate=True)) for value in embedded)
+        require(actual == expected, f"Standalone picture mismatch: {item}")
+        if not local:
+            require(download == source, f"Unexpected standalone changes: {item}")
+        print(f"Offline OK: {Path(item).name}, {len(local)} matching embedded pictures")
+    check_studio(destination)
+    print("All seven downloads match SHA256SUMS.txt")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill", type=Path,
                         default=Path(__file__).resolve().parents[1] / "read-my-mind",
                         help="Path to the complete read-my-mind skill folder")
     parser.add_argument("--zip", type=Path, help="Optional skill ZIP to compare byte-for-byte")
+    parser.add_argument("--downloads", type=Path,
+                        help="Directory with the skill ZIP, six standalone HTML downloads and checksums")
     args = parser.parse_args()
     try:
         require(not is_link(args.skill), "Skill root must be a real folder")
@@ -285,24 +424,35 @@ def main():
         link_count = 0
         png_count = 0
         atlas_count = 0
+        jpeg_count = 0
+        check_comparisons(root, files)
         for relative, source in files.items():
             if source.suffix.lower() == ".md":
                 link_count += check_markdown(source, root)
+            elif source.suffix.lower() == ".jpg":
+                check_jpeg(source)
+                jpeg_count += 1
             elif source.suffix.lower() == ".png":
                 dimensions = check_png(source)
                 if relative in EXPECTED_BOARDS:
                     require(dimensions == (1536, 1024), f"Unexpected art board size: {relative}")
+                if relative.startswith("assets/game-huds/term-"):
+                    require(dimensions == (960, 450), f"Unexpected HUD diagram size: {relative}")
+                if relative.startswith("assets/technical-terms/"):
+                    require(dimensions == (780, 440), f"Unexpected terminology diagram size: {relative}")
                 png_count += 1
             elif source.suffix.lower() == ".html":
                 check_atlas(source)
                 atlas_count += 1
         print(f"Skill OK: {len(files)} allowed files, {link_count} local Markdown links, "
-              f"{png_count} PNGs, {atlas_count} HTML atlases")
+              f"{png_count} PNGs, {jpeg_count} JPEGs, {atlas_count} HTML atlases")
+        if args.downloads:
+            check_downloads(args.downloads.resolve(), files, root.name)
         if args.zip:
             check_zip(args.zip, files, root.name)
         print("Static structure and source checks completed. Antivirus scanning is separate.")
         return 0
-    except (ValidationError, OSError, UnicodeError, zipfile.BadZipFile, ValueError) as exc:
+    except (ValidationError, OSError, UnicodeError, zipfile.BadZipFile, KeyError, TypeError, IndexError, ValueError) as exc:
         print(f"Validation failed: {exc}", file=sys.stderr)
         return 1
 

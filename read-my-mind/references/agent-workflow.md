@@ -1,5 +1,9 @@
 # Help the user get better results from an agent
 
+For a spoken brief or “use a swarm”, see [vibe-coding language and delegation](vibe-coding.md). The [stream examples](stream-examples.md) show how to handle retractions, references and conflicting instructions in the same breath.
+
+Use the [content review](content-review.md) to catch generic AI wording, unsupported claims and mismatches between the result and the person using it.
+
 This guide applies when a user is unsure how to ask for a project, keeps receiving partial results, is working on a large build, or asks how to use agent features. Coach them briefly in the ordinary language they already use. Make progress on their existing request when the current mode permits. A beginner should never need to memorize a command, technical noun, or prompting formula to receive a useful result.
 
 ## Choose the working mode
@@ -75,6 +79,18 @@ Translate the user's statement into these fields when relevant. They need not su
 Example: "Make my game feel more professional" may require inspecting movement responsiveness, feedback, sound, visual consistency and onboarding. Pick the actual deficiency; show a concise interpretation before work, then implement the selected changes and test the experience. Do not automatically redesign the whole game.
 
 When the user is frustrated, recover their correction and the prior result, identify exactly what missed the intent, and adjust it. A useful progress message says what changed and what was checked, using ordinary language and a concrete artifact. Avoid asking the user to relabel an already-clear intent in professional terms.
+
+## Continuity for multi-session work
+
+A large project can accumulate technically successful milestones while the user's experience still misses the intended outcome. When the user supplies a playtest, screenshot, recording, walkthrough, or correction, use that evidence to guide the next useful increment. Do not equate an internal pass with their approval.
+
+1. **Interpret the feedback into testable outcomes.** Preserve specific positive preferences and translate each complaint into what the user should see or do in the actual artifact. Distinguish what the evidence demonstrates from a possible technical cause. For example, “it feels like nothing happens” could mean a missed input, slow response, or no visible confirmation. Try the ordinary action and inspect state before prescribing a new feature. A submitted form may need a receipt, while a crafting action may need a clear start and finish. A screenshot does not establish a map, version or quality setting by itself.
+2. **Prioritize a coherent user journey.** Find the central loop or dependency that makes the other improvements useful. For a game that may be one complete gather, operate, assemble and receive-reward loop; for a website it may be one complete visitor-to-enquiry journey. Prefer a demonstrable slice over spreading changes across disconnected features. Preserve already approved parts and existing data.
+3. **Make prior research actionable.** If the project already has a roadmap or evidence library, use its exact item identifiers and relevant anchored sections to start. When a handoff serves the task, use the existing project record for a short note with outcome, source/artifact baseline, current owning files, recommended method, important constraints, expected validation, and the next dependency. Use the current conversation if no durable handoff is requested or appropriate. Share only relevant sections with specialists; update a changed decision at its source instead of duplicating an entire report.
+4. **Separate evidence from progress labels.** Record whether a change is researched, authored, compiled, tested through the ordinary entry point, or experienced by the intended user. Use tests suited to the claim. A visual reference or static check can support design, while a motion/interaction claim needs observed behavior and a voice/acting claim needs actual listening with an audio-capable tool or specialist. Report limitations. Invite subjective review at meaningful milestones when another preference decision is needed.
+5. **Leave an exact restart point.** On a pause or usage-limited/scheduled run, record the current task, stable version, changed paths, verified results, open blockers and next action in the existing project state. Respect the user's actual usage, time and authorization boundaries, including separate approvals for external actions. Preparation does not imply authorization to restart a paused build, change an account or publish. Do not claim a quota or schedule condition unless observed through the supported host tools.
+
+For sustained execution, apply the work through the actual project entry point and keep documentation concise enough to be usable on the next run. Project-specific decisions belong in project documents, while broadly transferable interpretation and workflow lessons belong in this skill.
 
 ## Verify improvements to the workflow itself
 

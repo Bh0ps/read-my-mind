@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design clinic · Read My Mind</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--sheet:#f9f8f2;--ink:#172e2c;--muted:#4b625f;--line:#c6d0c8;--accent:#a43b1b;--green:#00645c;--pale:#e5eee7;--mono:'SFMono-Regular',Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--sheet);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit;max-width:100%;border-radius:3px;background:transparent}
+button,select{cursor:pointer}button,input,select{border:1px solid #879990;padding:9px 16px;min-height:44px}
+button{font-weight:620;line-height:1.28}button:hover,select:hover{background:#e2ebe2;border-color:var(--ink)}
+button[aria-pressed=true],button.strong{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.6;cursor:default}
+a{color:var(--green);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #b3480e;outline-offset:3px;box-shadow:0 0 0 3px white}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.13;text-wrap:balance}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.042em}
+h1{font-size:clamp(2.4rem,4.6vw,4.7rem)}h2{font-size:clamp(2rem,3.55vw,3.55rem)}h3{font-size:1.17rem}p{max-width:71ch}
+main,body>header,footer{margin:auto;width:min(1440px,91vw)}
+body>header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body>header{font-weight:660;padding:21px 0;border-bottom:1px solid var(--ink)}
+.mark{font:900 1.18rem/1.2 'Segoe UI',sans-serif;letter-spacing:-.055em;display:flex;gap:10px;align-items:center}
+.strap,.eyebrow,.count{font:700 .87rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.strap{color:var(--muted)}.eyebrow{color:var(--accent)}
+.lead{padding:38px 0 24px}.lead p,.blurb{margin-top:13px;font-size:1.08rem;color:var(--muted)}
+.group{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted)}
+img{display:block;width:100%;height:auto}.frame{position:relative;overflow:hidden;background:#d9e1d5}
+.frame img{aspect-ratio:16/9;object-fit:cover}.zoom img{transform:scale(2.15);transform-origin:var(--point,center)}
+.frame button{padding:8px 13px;background:var(--sheet);color:var(--ink);position:absolute;top:10px;right:10px;border:1px solid var(--ink);font-size:.92rem;min-height:42px}
+.frame button:hover{background:white}
+footer{margin-top:34px;padding:24px 0 30px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+dialog{padding:0;max-width:min(94vw,1300px);width:100%;max-height:92dvh;background:var(--sheet);border:0;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#102524e3}
+dialog header{position:sticky;z-index:3;top:0;padding:13px 20px;background:var(--sheet);border-bottom:1px solid var(--line)}
+dialog header strong{font-size:1.15rem;flex:1}
+dialog article{padding:24px}
+.device{font-size:.93rem;color:var(--muted)}
+.note{padding:20px 24px;border-left:4px solid var(--green);background:var(--pale);margin-top:26px}
+[hidden]{display:none!important}
+@media(max-width:720px){body{font-size:16px}body>header{padding:15px 0}.strap{font-size:.73rem;letter-spacing:.03em}.lead{padding:23px 0 19px}.lead p{font-size:1rem}.row{align-items:flex-start}dialog header{padding:10px 13px}dialog article,.note{padding:17px}button,input,select{padding:9px 12px}.frame button{top:7px;right:7px}}
+@media(forced-colors:active){button[aria-pressed=true]{border:4px double ButtonText}.frame button{color:ButtonText;background:ButtonFace}}
+@media print{body{background:white}button,.group,input,select,dialog{display:none!important}figure{break-inside:avoid}.frame img{transform:none}}
+.cases{padding:18px 0;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.cases button{border:1px solid transparent;padding:8px 12px;font-size:1rem}
+.cases select,.cases label{display:none}
+.caseHead{margin:27px 0 24px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px}
+.caseHead h1{margin-top:7px}.caseHead p{color:var(--muted);margin:10px 0 0;font:italic 1.24rem/1.45 Georgia,serif}
+.actions{justify-content:flex-end;align-self:start;margin-top:8px}
+.pair{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+figcaption{padding:13px 0 16px}
+figcaption p{margin-top:7px;font-size:1.04rem;line-height:1.48}
+figure .row{padding-bottom:10px;align-items:center}
+figure .eyebrow{letter-spacing:.085em}
+figure .good{color:var(--green)}
+figure .row button{border:0;min-height:44px;background:transparent;padding:5px 0 5px 10px;text-decoration:underline;text-underline-offset:.2em;color:var(--muted)}
+.check{display:grid;grid-template-columns:128px auto;align-items:center;gap:12px;background:var(--pale);border-left:4px solid var(--green);padding:17px 21px;margin:6px 0 27px}
+.check p{max-width:none}.check b{font:700 .93rem var(--mono);letter-spacing:.04em}
+details{border-block:1px solid var(--line);margin:22px 0;padding:8px 0}
+summary{cursor:pointer;font-weight:650;font-size:1.12rem;padding:13px 0}
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;padding:12px 0 18px}
+.lab .frame{container-type:inline-size}
+#water{position:absolute;left:54%;top:65%;background:#fff3ce;color:#342918;padding:1.2cqw 2cqw;font:700 3.2cqw 'Trebuchet MS',sans-serif;border:3px solid white;border-radius:4cqw;box-shadow:0 .6cqw #a36937;min-width:28%}
+#water progress{display:block;width:100%;height:2.6cqw;margin:0;accent-color:#056587}
+#report{font-weight:620;min-height:3em;margin:12px 0}
+.lab .group{margin-top:14px}
+.lab select{background:white}
+#photo header .group{margin-left:auto}
+#photo .full{overflow:auto}#photo img{margin:auto}
+#photo .big img{min-width:1280px}
+#photo p{padding:15px 20px;max-width:none}
+@media(min-width:1051px) and (max-width:1375px){.caseHead h1{font-size:clamp(2.4rem,4vw,3.8rem)}.cases button{padding-inline:9px}}
+@media(max-width:1050px){.caseHead{display:block;margin:23px 0 13px}.actions{justify-content:start;margin-top:16px}.lab{grid-template-columns:1fr}.pair{gap:17px}}
+@media(max-width:790px){.cases button{display:none}.cases label,.cases select{display:block}.cases{padding:12px 0;align-items:center;gap:10px}.cases select{flex:1;background:white}.pair{grid-template-columns:1fr;gap:2px}.caseHead p{font-size:1.13rem}.check{grid-template-columns:1fr;gap:8px}.caseHead h1{font-size:2.22rem}figcaption p{font-size:1rem}.lab{gap:12px}.actions button{font-size:.96rem}#photo header{position:static}}
+</style></head>
+<body>
+<header><div class="mark"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="mark-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFCF78"/>
+      <stop offset="1" stop-color="#E89A2F"/>
+    </linearGradient>
+    <linearGradient id="mark-mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A6E5CB"/>
+      <stop offset="1" stop-color="#369E80"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="126" height="126" rx="25" fill="#14211E" stroke="#34473F" stroke-width="2"/>
+  <g transform="translate(10 10) scale(.84375)">
+    <path d="M10 61C10 35 31 14 57 14H84V16C84 34 72 47 55 47H48C40 47 35 53 35 61V71C35 79 40 84 47 84V96H28C18 96 10 88 10 78Z" fill="url(#mark-amber)"/>
+    <path d="M10 61C10 35 31 14 57 14H84V16C84 34 72 47 55 47H48C40 47 35 53 35 61V71C35 79 40 84 47 84V96H28C18 96 10 88 10 78Z" transform="rotate(180 64 64)" fill="url(#mark-mint)"/>
+    <path d="M64 46C65 56 70 61 82 64C70 67 65 72 64 82C63 72 58 67 46 64C58 61 63 56 64 46Z" fill="#FFF0BD"/>
+  </g>
+</svg>Read My Mind</div><div class="strap">Design clinic · Before & after</div></header>
+<main>
+<nav class="cases" id="cases" aria-label="Select comparison">
+  <label for="picker"><b>Example</b></label><select id="picker"></select>
+</nav>
+<div class="caseHead">
+  <div aria-live="polite" aria-atomic="true"><div class="eyebrow" id="subject"></div><h1 id="title"></h1><p id="brief"></p></div>
+  <div class="actions group">
+    <button id="zoom" aria-pressed="false">Inspect details</button>
+    <button id="next" class="strong">Next example →</button>
+  </div>
+</div>
+<section class="pair" aria-label="Before and after">
+  <figure>
+    <div class="row"><h2 class="eyebrow">01 &nbsp; First draft</h2><button id="first" aria-label="Enlarge first draft">Enlarge ↗</button></div>
+    <div class="frame"><img id="pre" width="1280" height="720" alt=""></div>
+    <figcaption><p id="problem"></p></figcaption>
+  </figure>
+  <figure>
+    <div class="row"><h2 class="eyebrow good">02 &nbsp; Designed for the task</h2><button id="second" aria-label="Enlarge revised example">Enlarge ↗</button></div>
+    <div class="frame"><img id="post" width="1280" height="720" alt=""></div>
+    <figcaption><p id="repair"></p></figcaption>
+  </figure>
+</section>
+<div class="check"><b>TEST IT</b><p id="test"></p></div>
+<details id="demo">
+  <summary>Try it yourself · Switch beds or cancel mid-pour</summary>
+  <div class="lab">
+    <div class="frame"><img src="design-clinic/idle-garden.jpg" width="1280" height="720" alt="A still gardening scene used to test a changing interface."><div id="water" hidden aria-hidden="true"><span id="meterText">Watering</span><progress id="meter" max="100" value="0"></progress></div></div>
+    <div>
+      <p>This small simulation tests the display over a still image. Each step adds 25% to the selected bed. Interrupting hides the cue and preserves each bed’s progress.</p>
+      <div class="group"><label for="bed">Bed</label><select id="bed"><option>Carrots</option><option>Beans</option></select><button id="pour" class="strong">Water +25%</button></div>
+      <div class="group"><button id="stop" disabled>Stop watering</button><button id="restart">Reset both beds</button></div>
+      <p id="report" role="status">Carrots · 0% · Ready. No meter.</p>
+      <p class="device">In a game, use confirmed gameplay state. If one tap completes the action, skip the progress bar.</p>
+    </div>
+  </div>
+</details>
+<noscript>Open the bundled design-clinic.md guide for descriptions and direct links to all sixteen pictures.</noscript>
+</main>
+<footer><span>Original, illustrative drafts with fictional content. The examples cannot identify an author.</span><span>Read My Mind &nbsp; / &nbsp; 2.3</span></footer>
+<dialog id="photo" aria-labelledby="pictureTitle">
+  <header class="row"><strong id="pictureTitle"></strong><div class="group"><button id="flip">Swap view</button><button id="actual" aria-pressed="false">Actual size</button><button id="close" class="strong" autofocus>Close</button></div></header>
+  <div class="full" tabindex="0" role="region" aria-label="Enlarged image. Scroll sideways at actual size."><img id="large" alt=""></div>
+  <p id="caption"></p>
+</dialog>
+<script>
+const cases = [["garden","Garden game","Show when to stop watering","I want the game to feel polished when I water the plants.","design-clinic/generic-garden.jpg","game-huds/style-cozy-clay.jpg","A gardener is mid-pour behind six panels. Velocity reads 0 m/s. Nothing identifies how long to water.","A gardener waters a seedling. A droplet, the word Watering and a partial fill sit beside the active bed.","The overlay knows the player’s coordinates but leaves the player guessing when to release.","The nearby fill answers the timing question. If watering is instant, let the wet soil confirm it and skip the meter.","Cancel at halfway and move to another bed. The next plant must reflect its own state.","6% 96%","67% 71%","Games"],
+["rally","Rally game","Keep speed when it matters","Make it easier to judge when to slow down.","design-clinic/generic-rally.jpg","game-huds/style-motorsport.jpg","The dashboard shows 23.89 m/s, coordinates, a crosshair and five irrelevant slots as the car approaches a left bend.","A large 86 km/h readout and gear 3 sit clear of the car. A left 3 pace note gives 60 m to the turn.","A raw measurement can be correct and still hard to use at a glance. The repeated panels distract from the road.","Convert the same speed to the preferred unit, keep the current gear and put the next bend where a quick glance is enough. Here, 23.89 m/s rounds to 86 km/h.","Check braking, reverse and a unit change. The road and the next pace note should remain visible.","7% 94%","97% 93%","Games"],
+["field","Birdwatching","Leave the view clear","I want to slow down and notice the birds.","design-clinic/generic-field.jpg","game-huds/style-field-observation.jpg","A floating objective, a reticle, energy, coins, a bar of icons, progress and velocity frame a still egret.","An egret and its reflection stand unobstructed in a watercolor landscape with a distant lighthouse.","The interface suggests a race to earn something. There is no timer, stamina system or currency in the brief.","Let the silhouette be the subject. Make help and identification tools available on demand. Preserve any captions and guidance the player enabled.","Check whether a newcomer can discover the field guide and get back to the same bird. Repeat with assistance on.","6% 94%","72% 45%","Games"],
+["trades","Local services","Name the repair and the area","Make our joinery site feel trustworthy. People keep asking if we fix sash windows.","design-clinic/before-trades.jpg","design-clinic/after-trades.jpg","Alder Joinery promises excellence and offers vague Get started and Learn more buttons. No area or repair is named.","A timber sash and brass fastener sit beside Timber sash window repairs, Bristol and Bath, symptoms and a repair enquiry.","Polished slogans make someone with a stuck sash hunt for the basics. Recoloring the page leaves that gap intact.","Lead with the service, region and recognizable faults. Include a relevant image and explain what helps the team respond. In production, verify the work, rights and locations.","On a narrow phone, find the repair and service area. Send a test enquiry, recover from an error and confirm its destination.","46% 52%","19% 73%","Web"],
+["store","Shop","Make the product easy to judge","People keep asking how big the cup is and what it costs delivered.","design-clinic/before-store.jpg","design-clinic/after-store.jpg","A small blue cup sits next to a generic slogan, crossed-out price, countdown, low-stock claim and fabricated reviews.","A close-up of the same cup shows its handle. The page lists 90 ml, stoneware, £24, £3 UK delivery and a £27 total.","A made-up discount and urgency push a purchase while concealing the size. Unsupported social proof must go.","Let the actual item lead. Show capacity, material, variation and total for the stated destination. Use the store’s real source for price and availability.","Change quantity or region and verify the recomputed total. Test unavailable stock. Use a test checkout only.","75% 69%","85% 73%","Web"],
+["ops","Dispatch","Put exceptions before averages","Tell my dispatchers which jobs need attention first.","design-clinic/before-ops.jpg","design-clinic/after-ops.jpg","Four rising metrics and a smooth line chart provide no actionable job list or trustworthy baseline.","A dispatch table at 10:00 lists two late jobs, 40 and 15 minutes overdue, and a third with a missing time. Each row has an action.","The summary cannot identify the first call. Its trend has no useful unit or reference period.","Preserve density for comparison. Order overdue work, mark missing values explicitly, show data freshness and tie every action to a specific job.","Advance the clock, delay the sync and correct a missing time. Check ordering, source totals and a failed assignment.","50% 67%","70% 50%","Data"],
+["form","Spanish form","Explain the exact repair","La gente no entiende qué falla al entrar con su carné.","design-clinic/before-form.jpg","design-clinic/after-form.jpg","An English sign-in card removes the labels after typing. A generic message says something went wrong.","Spanish labels remain visible. Card number 073254 is retained with a message that six of the required eight digits were entered.","The message changes language and gives no field, rule or way to correct it.","Keep the reader’s language, the leading zero and the valid entry. Explain the missing digits and where to find them. A format check must not disclose account status.","Test six, eight and non-digit input, keyboard order, screen-reader announcement, zoom and retry. Preserve non-sensitive entries only.","53% 74%","40% 43%","Web"],
+["writing","Visitor email","Put the change in the subject","Make this museum notice clearer for ticket holders.","design-clinic/before-writing.jpg","design-clinic/after-writing.jpg","The notice announces an access adjustment and asks readers to plan accordingly without giving the date or entrance.","The subject names the west entrance and 18 May. The notice confirms ticket validity, explains the step-free route and offers help.","Formal reassurance has displaced the facts a visitor needs before leaving home.","Name the entrance and date, state whether tickets change, give the route and include a working help channel. Confirm these facts with the venue first.","Read only the subject and opening. Then ask someone to describe the route, timing and help option without guessing.","39% 45%","41% 42%","Writing"]];
+const $ = id => document.getElementById(id);
+let index = 0, viewing = 0;
+const picker = $('picker'), dialog = $('photo');
+for (const [i,entry] of cases.entries()) {
+  const button = document.createElement('button');
+  button.textContent = entry[1];
+  button.addEventListener('click', () => select(i));
+  $('cases').append(button);
+  picker.add(new Option(entry[1],String(i)));
+}
+function zoom(detail) {
+  $('zoom').setAttribute('aria-pressed',String(detail));
+  $('zoom').textContent = detail ? 'Show full frames' : 'Inspect details';
+  document.querySelectorAll('.pair .frame').forEach(el => el.classList.toggle('zoom',detail));
+}
+function select(i) {
+  index = i;
+  const [id,name,title,brief,pre,post,description1,description2,problem,repair,test,point1,point2,area] = cases[i];
+  $('subject').textContent = (i+1).toString().padStart(2,'0') +' / '+ String(cases.length).padStart(2,'0') + '   ·   ' + area + '   /   ' + name;
+  $('title').textContent=title;
+  $('brief').textContent='“'+brief+'”';
+  $('brief').lang = id==='form' ? 'es' : 'en';
+  for (const [key,url,description,point] of [['pre',pre,description1,point1],['post',post,description2,point2]]) {
+    $(key).src=url;
+    $(key).alt=description;
+    $(key).parentElement.style.setProperty('--point',point);
+  }
+  $('problem').textContent=problem;
+  $('repair').textContent=repair;
+  $('test').textContent=test;
+  $('demo').hidden=id!=='garden';
+  if (id!=='garden') $('demo').open=false;
+  picker.value=String(i);
+  document.querySelectorAll('.cases button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)));
+  zoom(false);
+}
+function display(which) {
+  viewing=which;
+  const source=$(which?'post':'pre');
+  $('large').src=source.src;
+  $('large').alt=source.alt;
+  $('caption').textContent=$(which?'repair':'problem').textContent;
+  $('pictureTitle').textContent=cases[index][1]+' · '+(which?'Revised':'First draft');
+  $('flip').textContent=which?'See first draft':'See revision';
+  if (!dialog.open) {
+    $('large').parentElement.classList.remove('big');
+    $('actual').setAttribute('aria-pressed','false');
+    $('large').parentElement.scrollLeft=0;
+    dialog.showModal();
+  }
+}
+$('zoom').addEventListener('click',()=>zoom($('zoom').getAttribute('aria-pressed')!=='true'));
+$('next').addEventListener('click',()=>select((index+1)%cases.length));
+picker.addEventListener('change',()=>select(picker.selectedIndex));
+$('first').addEventListener('click',()=>display(0));
+$('second').addEventListener('click',()=>display(1));
+$('flip').addEventListener('click',()=>display(1-viewing));
+$('actual').addEventListener('click',()=>$('actual').setAttribute('aria-pressed',String($('large').parentElement.classList.toggle('big'))));
+$('close').addEventListener('click',()=>dialog.close());
+const water = [0,0];
+let pouring=false;
+function refresh() {
+  const amount=water[$('bed').selectedIndex];
+  $('water').hidden=!pouring;
+  $('meter').value=amount;
+  $('meterText').textContent=$('bed').value+' '+amount+'%';
+  $('stop').disabled=!pouring;
+  $('pour').disabled=amount===100;
+  const message=amount===100?'Complete. Meter cleared.':pouring?'Watering. Meter visible.':amount?'Stopped. Meter hidden.':'Ready. No meter.';
+  $('report').textContent=$('bed').value+' · '+amount+'% · '+message;
+}
+$('bed').addEventListener('change',()=>{pouring=false;refresh()});
+$('pour').addEventListener('click',()=>{
+  const i=$('bed').selectedIndex;
+  water[i]=Math.min(100,water[i]+25);
+  pouring=water[i]<100;
+  refresh();
+  if (!pouring) $('bed').focus();
+});
+$('stop').addEventListener('click',()=>{pouring=false;refresh();$('pour').focus()});
+$('restart').addEventListener('click',()=>{water.fill(0);pouring=false;refresh()});
+$('demo').addEventListener('toggle',()=>{if(!$('demo').open){pouring=false;refresh()}});
+select(Math.max(0,cases.findIndex(c=>c[0]===location.hash.slice(1))));
+</script></body></html>

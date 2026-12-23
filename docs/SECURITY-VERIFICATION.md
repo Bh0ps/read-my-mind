@@ -1,65 +1,80 @@
 # Security and release verification
 
-Read My Mind is a portable set of agent instructions and reference assets. The skill distribution contains Markdown, optional Codex YAML interface metadata, a plain-text MIT license notice, four HTML atlas interfaces with local assets, and original PNG artwork. Installing the skill consists of placing its directory in the appropriate skills location.
+**Read My Mind v2.3.0** · [Download the skill ZIP](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.0/read-my-mind.zip) · [Release checksums](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.0/SHA256SUMS.txt)
 
-## Source review
+Microsoft Defender reported **no threats** in four completed custom scans. This is a point-in-time result for specific files and definitions. Neither a scan nor a checksum guarantees safety. Review [the instructions](../read-my-mind/SKILL.md), relevant references, your agent’s permissions and any tools you enable.
 
-- The skill package has no executable installer, package-manager manifest, or runtime dependency installation script. The MIT notice and metadata are text files.
-- The four local HTML atlases use embedded scripts and local artwork. The source checks inspect them for external scripts, external resources, common network APIs, persistent browser storage, executable code evaluation, frames, and forms.
-- The UI atlas has an optional, user-triggered clipboard action that copies the visible style phrase. Its examples are static interface specimens with an interactive inspector.
-- The game artwork consists of original AI-generated reference images. Their C2PA provenance data is preserved. The HUD specimens and illustrated terminology diagrams are original schematic visualizations, with no external image sources at runtime.
-- The agent instructions may use available tools, inspect the current project, or consult user-approved historical context according to the host's permissions. Review the instructions and the host's tool-access controls before use.
+## What was scanned
 
-## Reproduce the static checks
+| Evidence | Value |
+|---|---|
+| Release ZIP | `read-my-mind.zip` · 28,635,324 bytes |
+| SHA-256 | `4837c20b074f31c7575fadae6c837881d619bb1a321a57153823fe7fbb67aec5` |
+| Custom scan 1 | Freshly extracted skill · 312 files |
+| Custom scan 2 | Release folder · ZIP, six standalone HTML downloads and SHA256SUMS.txt |
+| Custom scan 3 | Repository artwork and screenshot folder · `docs/images` |
+| Custom scan 4 | Production lab source and media folder · `docs/studio` |
+| Completion | 23 December 2026, 00:08:47 UTC |
+| Microsoft Defender Antivirus | Product 4.18.26110.10 · engine 1.1.26110.10 |
+| Signature | 1.467.125.0 |
+| Protection state | Antivirus and real-time protection enabled |
+| Observed result | Each custom scan returned exit code 0 and the message `found no threats` |
 
-Run the standard-library Python validator from the repository root. It reads the skill files and, when supplied, the release archive.
+These checks used the [Microsoft Defender command-line scanner](https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus) in custom file mode with `-DisableRemediation`. For these four scans the scanner reported findings without altering files. No system protection was turned off. This is a maintainer report, independent of GitHub hosting. No third-party certification, signing or external sample submission is claimed.
+
+## What runs
+
+- Installing means placing an ordinary directory in the host’s skills location. The ZIP includes Markdown, a text license, one optional YAML interface file, PNG and JPEG illustrations and five local HTML tools. It has no executable installer, binary program, model weights or required package-manager step.
+- The HTML tools contain inline JavaScript. They use local or embedded resources. The UI style inspector lets you choose to copy a visible phrase. The separate production lab plays embedded video and audio with local browser controls. Automated browser checks of these examples observed no remote media or script requests.
+- The agent can consult examples or use tools allowed by its host. The instructions cannot grant access, turn on cross-project history or obtain credentials. A capable host can still perform consequential work. Grant only the access needed for the task.
+- The public repository also contains documentation, screenshots, example media and Python verification utilities. These remain outside the installed skill. External links lead to independent sites whose content and terms can change.
+
+## Check the downloaded file
+
+Compare with the digest above or [the release manifest](https://github.com/Bh0ps/read-my-mind/releases/download/v2.3.0/SHA256SUMS.txt). Use a trusted copy of the expected hash. A match establishes byte equality with that copy. It does not authenticate the publisher.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\read-my-mind.zip
+```
+
+```sh
+# Linux
+sha256sum read-my-mind.zip
+# macOS
+shasum -a 256 read-my-mind.zip
+```
+
+You can scan the ZIP and extracted folder with your own updated antivirus before enabling the skill.
+
+## Reproduce the checks
+
+Use a checkout at tag `v2.3.0`. From the repository root, run these optional maintainer tools with Python 3.11 or later. They use the standard library. Point the last command at a folder containing all eight release assets with their original file names.
 
 ```sh
 python tools/validate_release.py
 python tools/validate_release.py --zip path/to/read-my-mind.zip
+python tools/validate_release.py --downloads path/to/downloads
 ```
 
-The validator checks the skill name and description, expected files, allowed file types, local Markdown references and path containment, PNG chunk integrity and art-board dimensions, obvious atlas source patterns, ZIP integrity, exact file matches and the archive SHA-256 checksum. A failed check exits with a nonzero status. The source audit uses limited, deliberately transparent checks and has the finite coverage of structural inspection and pattern matching.
+To build a fresh set locally, use an empty output folder.
 
-## Antivirus verification
+```sh
+python tools/build_release.py --output-dir dist
+python tools/validate_release.py --downloads dist
+```
 
-**Completed. Microsoft Defender reported no threats detected in the scanned release scope.**
+The validator checks package structure, local Markdown targets and containment, PNG checksums, JPEG dimensions, the expected comparison sets, common external or dynamic browser behavior, ZIP paths and every file against source. For the standalone tools it compares the embedded gallery assets, every lab media file, expected voice metadata and the manifest. Pattern matching and automated interaction tests have limited coverage. The validator does not run an antivirus or open third-party links.
 
-| Field | Verified value |
-|---|---|
-| Release artifact and version | `read-my-mind.zip`, v2.2.0 |
-| ZIP SHA-256 | `080e4c818703e17f910e33298717372176db1c10acd70ed8263d306fbd8998a2` |
-| Scan scope | Extracted skill, downloadable ZIP and standalone HTML atlases and checksum file, repository brand/screenshot images |
-| Scanner / engine version | Microsoft Defender Antivirus 4.18.26110.10, engine 1.1.26110.10 |
-| Antivirus signature version | 1.467.100.0 |
-| Scan completion time (UTC) | 2026-12-21 07:57:59 UTC |
-| Result | Three completed custom scans, each exit code 0 and explicit output `found no threats` |
+Two builds on the same machine produced matching manifest entries. The 29,828,027-byte extracted skill matched the ZIP and the installed copy. Compression can vary between Python or zlib versions. See the [evaluation record](V2.3-EVALUATION.md) for behavioral and browser checks, including known limitations.
 
-Defender was enabled with real-time protection active at scan time. The scan used the official `MpCmdRun.exe` custom-scan command and `-DisableRemediation` for the targeted verification so it would report detections without altering the release candidate. Microsoft documents that this mode scans archives and reports any detections in command output. [Command-line scan options](https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus)
-
-The release [`SHA256SUMS.txt`](https://github.com/Bh0ps/read-my-mind/releases/latest/download/SHA256SUMS.txt) provides exact hashes for these downloadable artifacts:
+## Release digests
 
 ```text
-080e4c818703e17f910e33298717372176db1c10acd70ed8263d306fbd8998a2  read-my-mind.zip
-63470be80cb19dfad5433031a5349951c67c99dd853c4be99c81b504d1447514  game-art-style-atlas.html
-38283f9e08ea349c9427c3ff9cd141454370c9324573c657b46315d7ea3e0395  ui-style-atlas.html
-ce6b47fef8a5d959ef9b09af2bd0e62c10a5ba0294db3afec6cc961a2172e884  game-hud-atlas.html
-dc66cc8ed308c8b58d266d36f09373711c47a56f940ab9e9fa265b173e977211  visual-terminology-atlas.html
+4837c20b074f31c7575fadae6c837881d619bb1a321a57153823fe7fbb67aec5  read-my-mind.zip
+b64eef39e3825c59d4ccc27b8fedbba33c7001d75a892cb205cbd36fcf5f5f32  game-art-style-atlas.html
+50884782f051bdd0c34f6d5fe286c50f4c2884bb0502a3bf76c44538bf90144b  ui-style-atlas.html
+b46148e04bde4663b871a8b9dd570d57b7475107130e517312f8808c11a380be  game-hud-atlas.html
+e32f7ba36a107a4a7abd24185a6e9eeb829b1ebfa9b578b7176498659f41cf8c  visual-terminology-atlas.html
+bb89c8847e251f82a0763b8f1d8b92834f57250d80a2006e3c4e1323ff66c4fa  design-clinic.html
+6d0acb27006e0b948e38f3e5d35b69b42ce925910ec8c976199f90b6791baead  production-lab.html
 ```
-
-Source verification: 278 allowed skill files, 417 resolved local Markdown references, 253 PNGs (including 5 art boards preserving provenance metadata), 4 HTML atlas source checks, ZIP CRC integrity and byte-for-byte match. The local skill installation was checked against the exact release archive and passed Codex skill validation and discovery. The 19.5 MB ZIP was checked against the documented Claude custom-skill packaging size and format; live Claude runtime testing remains outstanding. The Python validator is a separate, readable, optional maintainer tool; the skill does not require running it. The antivirus scan and static checks provide point-in-time evidence for these files. Assess agent instructions, permissions and external tools directly for any task involving private or consequential data.
-
-For a reproducible Windows check, use Microsoft Defender against the exact copy of the release archive and the corresponding extracted skill directory. Confirm that the scan completes and review findings associated with that scan's scope and time. Report the exact result, including a failed or incomplete scan if applicable. Publish only the relevant scan summary, without workstation identifiers, local account paths, or unrelated threat history.
-
-Example commands for the archive, substituting its local path:
-
-```powershell
-$releasePath = (Resolve-Path -LiteralPath 'path/to/read-my-mind.zip').Path
-Get-FileHash -LiteralPath $releasePath -Algorithm SHA256
-Get-MpComputerStatus | Select-Object AMEngineVersion, AMProductVersion, AntivirusSignatureVersion, AntivirusSignatureLastUpdated, AntivirusEnabled
-Start-MpScan -ScanType CustomScan -ScanPath $releasePath
-```
-
-Review relevant completion events and findings using the Windows Security interface or Defender's threat-detection records. A scanner result applies to the exact scanned artifact, engine and signature state at the recorded time. Every revised distribution should be verified again.
-
-Official references: [Microsoft Defender custom scan](https://learn.microsoft.com/en-us/powershell/module/defender/start-mpscan), [Defender engine and signature status](https://learn.microsoft.com/en-us/powershell/module/defender/get-mpcomputerstatus), [Defender threat detection records](https://learn.microsoft.com/en-us/powershell/module/defender/get-mpthreatdetection).

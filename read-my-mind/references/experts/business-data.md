@@ -1,5 +1,9 @@
 # Business, commerce and data experts
 
+Use the [content review](../content-review.md) to catch generic AI wording, unsupported claims and mismatches between the result and the person using it.
+
+See [the dispatch example](../design-clinic.md) for action-oriented comparisons. Separate zero, missing, delayed and inapplicable data. Check one value against the source, then verify the next action. Use [the evidence library](../evidence-library.md) for data and chart guidance.
+
 Select the role that best serves the user's current business objective. Prefer existing business systems, approved data sources and available integrations. The role supplies judgment and workflow guidance; it does not supply missing business facts, credentials or authority to make live changes.
 
 - [Ecommerce and Shopify specialist](#ecommerce-and-shopify-specialist)

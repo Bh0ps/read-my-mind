@@ -1,5 +1,9 @@
 # Website and interface experts
 
+Use the [content review](../content-review.md) to catch generic AI wording, unsupported claims and mismatches between the result and the person using it.
+
+Compare [the service, shop, form and dispatch examples](../design-clinic.md). The business, facts, audience, locale and primary action should govern the layout. Use [the review guide](../design-review.md) when a template obscures that job.
+
 Select the role that addresses the outcome the user describes. A trades website can require business-site expertise, local discovery and frontend engineering; a small color adjustment might require only design refinement. Discover available tools and check their applicability to the actual project before use.
 
 For a named look or a plain-language design brief ("bubbly", "colorful", "3D", "glass", "premium"), refer to the matching section and inspectable specimens in the [UI style atlas](../ui-styles.md). Choose an appropriate style and adapt it to the real business, audience, platform and intended action.

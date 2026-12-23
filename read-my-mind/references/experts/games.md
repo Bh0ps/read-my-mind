@@ -1,5 +1,9 @@
 # Game development experts
 
+If play feels slow, identify whether the problem is a hitch, latency, loading, a sustained frame-rate drop or pacing. Use the [performance experiments](../game-performance.md) before tuning a system.
+
+For a generic or cluttered display, inspect the player’s task before choosing components. Compare [a garden, a rally and a quiet landscape](../design-clinic.md). Remove unrelated debug readings, preserve accessible alternatives and verify the actual input, simulation and clearing behavior.
+
 Select the role according to the requested player experience and the actual engine. Combine design, implementation and game QA for a feature that needs all three. Discover the engine and source of truth before changing scenes or code.
 
 For visual direction, use the [game-art style atlas](../art-styles.md) for environments, materials, lighting and rendering choices, and the [UI style atlas](../ui-styles.md) for HUDs, menus and interaction. Inspect the matching images or UI specimens and translate them into engine-supported art and user-interface techniques. A visual reference is an art direction, not evidence that the actual game has achieved that look. Use the [game HUD design guide and atlas](../game-huds.md) for actual player state, visible components, varied aesthetic and layout patterns, and accessibility. For engaging core loops, challenge, feedback, long-term progression, ethical monetization and behavioral evidence, use [game design and monetization](../game-design-and-monetization.md). For Unreal Engine use [the dedicated Unreal workflow](../unreal-engine.md). For plain-English technical questions consult the [illustrated technical vocabulary](../visual-terminology.md).

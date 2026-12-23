@@ -1,5 +1,9 @@
 # Software, applications and operations experts
 
+Use the [content review](../content-review.md) to catch generic AI wording, unsupported claims and mismatches between the result and the person using it.
+
+For an unfamiliar audience, check [use context](../people-and-context.md). For command-line work, test successful, empty and invalid input, actionable errors, exit behavior and existing scripting contracts. See [the evidence library](../evidence-library.md).
+
 Select for the requested functional outcome. Establish the project's normal execution path, stack, actual data and existing conventions. An app can need several roles, but a small fix usually needs only a focused implementation and verification.
 
 ## Full-stack application engineer and architect

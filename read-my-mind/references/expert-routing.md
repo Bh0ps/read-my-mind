@@ -1,5 +1,7 @@
 # Choose the professional perspective
 
+Start with [the audience and context](people-and-context.md). Choose the responsibilities the task needs. If no card fits, derive the necessary method, constraints, inputs and check from the job. The roles do not restrict which projects the skill can handle.
+
 Select expertise according to the user's desired outcome and the work the project actually requires. A professional perspective gives the agent a way to make trade-offs, discover relevant tools and recognize a satisfactory work product. Take the perspective of a practitioner who specializes in that task and platform, using the supplied project evidence, professional methods and appropriate tools. A role is internal guidance about the work, with no claim about personal qualifications or real-world credentials.
 
 ## Route by outcome
@@ -8,6 +10,8 @@ Use the table as a starting point. The user's wording is a clue to intent. Resol
 
 | Request, domain or symptom | Primary professional perspective | Possible supporting discipline | Expert guide |
 |---|---|---|---|
+| “The game stutters on my phone”, frame pacing, memory or network delay | Gameplay performance engineer | Engine programmer, technical artist, QA | [Performance experiments](game-performance.md) |
+| “Keep that take, only fix the hands”, “my narrator sounds robotic” | Video producer or voice director | Editor, animator, sound engineer, language reviewer | [Video](ai-video.md), [voice](ai-voice.md) |
 | “Build a proper site for my construction company”, electrician, roofer, builder, landscaper, plumber or other tradesperson | Construction and trades website developer | Local SEO, service-business conversion design | [Web](experts/web.md) |
 | “Make this website look expensive”, “the phone version is terrible”, visual polish or redesign | UX/UI designer and frontend developer | Accessibility, visual QA, brand design | [Web](experts/web.md) |
 | “People can't find me on Google”, service pages, local discovery | Search and local SEO specialist | Web development, content and conversion design | [Web](experts/web.md) |
@@ -37,6 +41,16 @@ Use the table as a starting point. The user's wording is a clue to intent. Resol
 | “Show me how this circuit works”, prototype electronics, physical or technical systems | Electronics and technical design practitioner | Technical documentation, relevant safety expertise | [Physical design and learning](experts/physical-learning.md) |
 | “Teach this in a way that makes sense”, learning app, simulations or course design | Instructional designer | Subject-matter specialist, accessible interaction design | [Physical design and learning](experts/physical-learning.md) |
 | “Can we build an original thing like this?”, engineering concept or practical prototype | Industrial/product designer | Mechanical, materials, software or electronics discipline as relevant | [Physical design and learning](experts/physical-learning.md) |
+| “I cannot use this with the keyboard”, access issues or inclusive design | Accessibility specialist | Platform UI, user research | [Services](experts/services.md#accessibility-specialist) |
+| Translation, mixed scripts, units, dates and regional conventions | Localization and internationalization specialist | Editor, product engineering | [Services](experts/services.md#localization-and-internationalization-specialist) |
+| Wrong arrival times, unclear eligibility or confusing cross-channel handoff | Service designer | Operations, content, web | [Services](experts/services.md#service-designer) |
+| “Why do people get stuck here?” | User researcher | Accessibility and analytics | [Services](experts/services.md#user-researcher) |
+| Customer response, refund question, case update | Customer support writer | Product specialist | [Services](experts/services.md#customer-support-writer) |
+| Meeting notes, decisions and action items | Meeting facilitator and decision recorder | Team operations | [Services](experts/services.md#meeting-facilitator-and-decision-recorder) |
+| Notice, email, public instructions or editing for a specific reader | Plain-language editor | Localization and subject expert | [Services](experts/services.md#plain-language-editor) |
+| “Which item needs attention first?” | Data visualization designer | Analyst, product designer | [Services](experts/services.md#data-visualization-designer) |
+| README, contribution path or triaging reports | Community maintainer | Technical writer, developer | [Services](experts/services.md#community-maintainer) |
+| In-person, remote or hybrid attendance and facilitation | Event and workshop coordinator | Accessibility, service design | [Services](experts/services.md#event-and-workshop-coordinator) |
 
 ## Combine expertise where it matters
 
