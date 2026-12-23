@@ -143,6 +143,14 @@ The lab is a separate download. The skill includes the production guides and a [
 
 </details>
 
+## Website examples
+
+[![Website examples covering a builder’s project index, coffee configurator and booking calendar](docs/images/website-examples.jpg)](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html)
+
+Open **Web & apps → Inspect** in the [UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html). In the first eight examples, use the button below the preview to change the project, pack size, appointment, map selection, code language, festival day, billing period or restaurant service. Zoom in on any of three details before and after the change. These are simulated states using fictional information.
+
+[See all eight briefs and implementation checks](read-my-mind/references/ui-styles.md#worked-website-examples) · [Preview the inspector](docs/images/website-inspector.jpg)
+
 ## Visual atlases
 
 These five offline HTML tools are included in the skill. The links download self-contained copies you can open directly in a modern browser. No sign-in, server or installation is required to browse them.
@@ -152,7 +160,7 @@ These five offline HTML tools are included in the skill. The links download self
 | [Design clinic](https://github.com/Bh0ps/read-my-mind/releases/latest/download/design-clinic.html) | Eight before-and-after comparisons and a playable interaction | [Design decisions](read-my-mind/references/design-clinic.md) |
 | [Game HUD atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html) | 16 complete scenes and 48 illustrated terms, including a quiet view without permanent instruments | [HUD decisions](read-my-mind/references/game-huds.md) |
 | [Game art atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-art-style-atlas.html) | 20 styles and 60 details, including steampunk, pixel art and cel shading | [World art](read-my-mind/references/art-styles.md) |
-| [Website and game UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html) | 20 interface styles with 60 details across 11 web and nine game examples | [Interface styles](read-my-mind/references/ui-styles.md) |
+| [Website and game UI atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/ui-style-atlas.html) | 28 examples with 84 details across 19 web and nine game interfaces | [Interface styles](read-my-mind/references/ui-styles.md) |
 | [Illustrated terminology](https://github.com/Bh0ps/read-my-mind/releases/latest/download/visual-terminology-atlas.html) | 185 diagrams for engines, design, software, business and production | [Vocabulary index](read-my-mind/references/visual-terminology.md) |
 
 ![Gallery of game HUD styles with different instruments and player needs](docs/images/hud-styles-desktop.png)

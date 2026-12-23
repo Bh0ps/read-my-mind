@@ -3,7 +3,7 @@ name: read-my-mind
 description: Translate rough ideas, spoken corrections, examples and feedback into finished work. Use for read my mind, you know what I mean, make it feel right, vibe coding, requests for a swarm, choosing tools, or work that feels generic, robotic, off-brand or too AI-generated. Covers games, HUDs, performance, websites, software, writing, analysis, AI video and voice, learning and practical projects in the user’s language. Apply relevant preferences, select skills and verify the experience. Skip routine well-specified tasks unless invoked.
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
 ---
 
 # Read My Mind
@@ -38,7 +38,7 @@ Find the relevant skill in the current catalog and follow its instructions for t
 | Different audiences, languages, access needs, devices or levels of expertise | [Working across contexts](references/people-and-context.md), [services and communications](references/experts/services.md) |
 | “Looks AI”, “too generic”, “make it professional”, or a proposed redesign | [Recognize and fix defaults](references/design-review.md) and [paired examples](references/design-clinic.md) |
 | Game displays, readability, instruments or visual clutter | [HUD decisions and examples](references/game-huds.md), including the **no persistent display** case |
-| Art direction, web or game interfaces, unfamiliar technical words | [World art](references/art-styles.md), [UI styles](references/ui-styles.md), [illustrated vocabulary](references/visual-terminology.md) |
+| Art direction, website examples, web or game interfaces, unfamiliar technical words | [World art](references/art-styles.md), [UI styles](references/ui-styles.md), [illustrated vocabulary](references/visual-terminology.md) |
 | Play, balance, progression, in-game purchases or engine work | [Game design and monetization](references/game-design-and-monetization.md), [Unreal Engine](references/unreal-engine.md) when applicable |
 | Lag, hitches, frame rate, input delay, loading, battery or optimization | [Game performance](references/game-performance.md). Reproduce and measure before tuning. |
 | Generate, direct, edit or assess footage, animation, speech or narration | [Video](references/ai-video.md), [voice](references/ai-voice.md), [watch and listen library](references/media-references.md) |

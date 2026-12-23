@@ -4,7 +4,7 @@ Before choosing a visual treatment, check [the paired designs](design-clinic.md)
 
 Use this reference when the user describes how an interface should look, feel or behave, asks to explore design directions, or refers to an unfamiliar visual style. Match the user's words and reference images to the closest design vocabulary, then apply relevant traits to the actual product and audience. These names are a practical vocabulary rather than a fixed taxonomy; hybrid styles are common.
 
-Open the [interactive UI Style Atlas](../assets/ui-style-atlas.html) to compare 20 original, inspectable website/app and game UI specimens. Read the matching style card below for the visual language, implementation, accessibility and verification details; use the [game-art style atlas](art-styles.md) for world aesthetics and rendering.
+Open the [interactive UI Style Atlas](../assets/ui-style-atlas.html) to compare 28 original, inspectable website/app and game UI specimens. Read the matching style card below for the visual language, implementation, accessibility and verification details; use the [game-art style atlas](art-styles.md) for world aesthetics and rendering.
 
 Separate the design decisions:
 
@@ -20,6 +20,74 @@ The website/game headings identify where the samples are demonstrated. Visual st
 ## Website and application styles
 
 <a id="flat-minimal"></a>
+### Worked website examples
+
+Use the following eight fictional examples to match a visitor’s task. Open Inspect and use the button below the preview to compare the two states. Check what must change together and what stays stable. The previews simulate a state change without a backend. Keep the actual business data, brand and access needs of the current project.
+
+### Architectural project index
+
+“Let the extensions we built do the selling.” Pair a builder’s project drawing with scope, year and a specific enquiry. [Inspect this example](../assets/ui-style-atlas.html#site-build). Select **Show the next project**. The drawing, project number, scope and enquiry all change together.
+
+- **Project folio** — Number and date orient a visitor in the work index. Preserve position when returning from project details.
+- **Axonometric drawing** — Parallel building edges show the volume without a vanishing point. Label concept art and use permissioned project photos for claims about completed work.
+- **Contextual enquiry** — The link identifies the kind of build. Carry the selected project into an editable enquiry and test back navigation.
+
+### Product configurator
+
+“Show me what I get and how much it costs.” Let a coffee buyer compare pack sizes without leaving the product. [Inspect this example](../assets/ui-style-atlas.html#site-coffee). Select **Select 1 kg**. The pack and price update from 250 g at €12 to 1 kg at €36.
+
+- **Pack silhouette** — The packaging reflects the chosen weight. Keep approved artwork and actual variant proportions.
+- **Variant group** — Only one pack size can be active. Use labeled radio inputs and explain unavailable options.
+- **Price beside action** — The cost follows the selected product. Check currency, stock and cart line before checkout.
+
+### Appointment scheduler
+
+“Let people find a haircut after work.” Keep the date, local time and appointment duration visible during selection. [Inspect this example](../assets/ui-style-atlas.html#site-book). Select **Select 18:30**. The review step shows the selected time. A booking has yet to be confirmed.
+
+- **Date context** — Time zone and appointment length sit beside the slots. Test daylight-saving changes in the venue’s zone.
+- **Slot availability** — Unavailable times carry an explicit label. Recheck availability on submit and preserve entered details if the slot disappears.
+- **Progressive commitment** — Selecting a time leads to review. Show confirmation only after a successful reservation.
+
+### Map and list directory
+
+“Find a nearby place to work.” Link each neighborhood map pin to a readable result with access details. [Inspect this example](../assets/ui-style-atlas.html#site-map). Select **Choose Canal Yard**. Pin 02 becomes active and the details switch to Canal Yard.
+
+- **Linked map pins** — Numbers match the results in the list. Use stable identifiers even after sorting.
+- **List alternative** — Both locations remain available as text. Provide equivalent keyboard navigation without dragging the map.
+- **Place summary** — The selected venue includes access and cost. Keep focus on the activating control while announcing updated details.
+
+### Developer documentation
+
+“Just show me how to get a first result.” Put the smallest working example beside its output. [Inspect this example](../assets/ui-style-atlas.html#site-docs). Select **Switch to Python**. The language and code change while the result stays the same.
+
+- **Section rail** — The current page is marked in the navigation. Expose the current page programmatically and preserve deep links.
+- **Language tabs** — One task appears in two syntaxes. Run both snippets and keep focus on the active tab.
+- **Expected result** — A visible output lets readers check progress. Show an error and recovery for invalid input in the full tutorial.
+
+### Typographic festival poster
+
+“Make it feel like a gig flyer, but let me see who plays Friday.” Give each night a bold, readable running order. [Inspect this example](../assets/ui-style-atlas.html#site-gig). Select **Show Saturday**. The date and both performers switch to the next night.
+
+- **Display typography** — A large tightly spaced title carries the identity. Keep event details in live text and allow long names to wrap.
+- **Day selector** — An inverted band separates the current day. Repeat the day in the schedule heading for assistive technology.
+- **Running order** — Aligned times make the evening scannable. Use semantic times and test a delayed performance.
+
+### Transparent pricing comparison
+
+“Show a small team exactly what they’ll pay.” Compare the full cost of two plans across billing periods. [Inspect this example](../assets/ui-style-atlas.html#site-price). Select **Show annual billing**. Annual totals for a team of four replace the monthly amounts.
+
+- **Billing switch** — The selected period stays visible. Update amounts and billing language together.
+- **Comparison matrix** — Equivalent features share one row. Preserve plan names and row headers on narrow screens.
+- **Total payable** — The amount due covers all four seats. Check seat changes, taxes and rounding against the pricing source.
+
+### Bistro menu
+
+“I want a neighborhood restaurant feel and a menu that’s easy to read on my phone.” Group dishes by service. [Inspect this example](../assets/ui-style-atlas.html#site-menu). Select **See dinner**. The serving hours, dishes and prices change together.
+
+- **Letterpress identity** — Warm paper and italic serif type recall a printed menu. Keep body copy upright and test in outdoor light.
+- **Service band** — Each menu has distinct hours. Avoid presenting a future service as currently open.
+- **Price alignment** — A separate price column follows the dish name. Keep dish names and prices paired at large text sizes. Verify allergens separately.
+
 ### Flat Minimal
 
 **Type:** Visual language and content hierarchy. **User clues:** clean, simple, uncluttered, modern, understated.
