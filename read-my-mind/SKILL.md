@@ -3,7 +3,7 @@ name: read-my-mind
 description: Translate rough ideas, spoken corrections, examples and feedback into finished work. Use for read my mind, you know what I mean, make it feel right, vibe coding, requests for a swarm, choosing tools, or work that feels generic, robotic, off-brand or too AI-generated. Covers games, HUDs, performance, websites, software, writing, analysis, AI video and voice, learning and practical projects in the user’s language. Apply relevant preferences, select skills and verify the experience. Skip routine well-specified tasks unless invoked.
 license: MIT
 metadata:
-  version: "2.3.3"
+  version: "2.3.4"
 ---
 
 # Read My Mind
@@ -60,6 +60,8 @@ Apply this review to your own replies **and** the requested work, even if nobody
 ## Make every addition earn its place
 
 For each prominent element ask **who needs this, what does it let them do now, and what happens if it disappears?** Keep affordances, orientation, deliberate expression and accessible alternatives. Remove or relocate unsupported decoration, stock copy, invented data and controls that do nothing. Preserve intentionally requested styles. Changing a font or palette alone rarely fixes a mismatch.
+
+Before styling, name the player’s verb and sketch the interaction around it. Compare the silhouette with labels and colors hidden. If an unrelated game could take the same panel unchanged, redesign the control, its position and its timing. Keep familiar conventions when they aid play. A listening cue might need only a caption, a pass needs a target on the pitch, and a flight reference belongs beside its scale. Never add decoration or extra steps just to look different.
 
 For a HUD, tie every readout to an actual player decision or access need, a real state source, and when it appears, updates and clears. Keep developer telemetry in a debug view. A gardener does not need velocity to water a plant. A driver may need speed to brake. Test a quiet state, an active state and a transition. Never add, remove or hide an instrument solely because other games do.
 

@@ -6,9 +6,11 @@ Open the [Game HUD Atlas](../assets/game-hud-atlas.html) for 16 full scenes and 
 
 ## Try the interface in context
 
-Open a scene and choose **Open in-game UI**. Switch between Gameplay and the menu, select an option, confirm it and clear the feedback. Use the arrows to compare all 16. The illustrated frames stay still. The interactive layer simulates a choice and its acknowledgement. On small screens the menu moves below the image for study.
+Open a scene and choose **Open in-game UI**. Switch between Scene and the interactive layer. Try a control, then Reset. Use Zoom and pan on phones. The illustrated frames stay still. The arrows cycle through 16 studies.
 
 For a finished game, capture the same camera in live play, with a menu open, after confirmation and after dismissal. Give the player a clear way back. Bind quantity, cost, cooldown and eligibility to authoritative state. Reject stale actions, restore focus and verify the outcome before showing success. Pause only when the game allows it. In multiplayer, keep urgent cues visible and offer quick bindings. Test with actual input devices and real gameplay pressure.
+
+Before styling, name the player’s verb and sketch the interaction around it. Compare the silhouette with labels and colors hidden. If an unrelated game could take the same panel unchanged, redesign the control, its position and its timing. Keep familiar conventions when they aid play. A listening cue might need only a caption, a pass needs a target on the pitch, and a flight reference belongs beside its scale. Never add decoration or extra steps just to look different.
 
 ## Decide what belongs on screen before styling it
 

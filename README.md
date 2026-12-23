@@ -147,7 +147,7 @@ The lab is a separate download. The skill includes the production guides and a [
 
 [![In-game menu examples](docs/images/game-menus.jpg)](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html)
 
-[Download the HUD atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html). Open any of 16 scenes and select **Open in-game UI**. Compare the play view with a rally service menu, a quest journal, a protective ward or a suit readout. Try a choice, confirm it and choose **Gameplay** to clear the cue. The illustrations are fictional stills with interactive overlays. Use the arrows to cycle through every game.
+[Download the HUD atlas](https://github.com/Bh0ps/read-my-mind/releases/latest/download/game-hud-atlas.html). Open any of 16 scenes and select **Open in-game UI**. Turn the rally pace book, slot a wing to preview a jump, move the reference bug on a flight instrument or listen at the lock. Compare with Scene and use Reset to start over. The illustrations are fictional stills with interactive overlays. Use the arrows to cycle through every game.
 
 ## Website examples
 
